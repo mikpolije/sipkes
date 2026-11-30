@@ -426,7 +426,7 @@
                 </div>
 
                 <div class="pt-4 border-t border-slate-100">
-                    <a href="{{ route('support.services') }}" class="text-xs font-bold text-primary-700 hover:text-primary-800 transition inline-flex items-center gap-1.5">
+                    <a href="{{ $srv->detail_url }}" class="text-xs font-bold text-primary-700 hover:text-primary-800 transition inline-flex items-center gap-1.5">
                         Pelajari Rincian Layanan <i class="fa-solid fa-arrow-right"></i>
                     </a>
                 </div>

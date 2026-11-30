@@ -11,10 +11,31 @@ use App\Support\RichText;
 
 class FeatureController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $features = Feature::orderBy('order')->paginate(20);
-        return view('admin.feature.index', compact('features'));
+        $search = trim((string) $request->query('q', ''));
+        $category = (string) $request->query('category', '');
+        $featured = (string) $request->query('featured', '');
+
+        $features = Feature::query()
+            ->when($search !== '', function ($q) use ($search) {
+                $like = '%' . addcslashes($search, '%_\\') . '%';
+                $q->where(fn ($w) => $w->where('name', 'like', $like)
+                    ->orWhere('category', 'like', $like)
+                    ->orWhere('description', 'like', $like)
+                    ->orWhere('functions', 'like', $like)
+                    ->orWhere('benefits', 'like', $like));
+            })
+            ->when($category !== '', fn ($q) => $q->where('category', $category))
+            ->when(in_array($featured, ['1', '0'], true), fn ($q) => $q->where('is_featured', $featured === '1'))
+            ->orderBy('order')->orderBy('id')
+            ->paginate(10)
+            ->withQueryString();
+
+        $categories = Feature::whereNotNull('category')->where('category', '!=', '')
+            ->distinct()->orderBy('category')->pluck('category');
+
+        return view('admin.feature.index', compact('features', 'categories', 'search', 'category', 'featured'));
     }
 
     public function create()

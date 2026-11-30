@@ -15,6 +15,49 @@
     </a>
 </div>
 
+@php $isFiltered = $search !== '' || $category !== '' || $featured !== ''; @endphp
+
+<!-- Pencarian & Filter -->
+<form method="GET" action="{{ route('admin.features.index') }}" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-4 mb-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+        <div class="relative sm:col-span-2 lg:col-span-5">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input type="search" name="q" value="{{ $search }}" placeholder="Cari nama modul atau kata kunci..."
+                   class="w-full text-xs sm:text-sm pl-9 pr-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-500">
+        </div>
+        <select name="category" onchange="this.form.submit()" aria-label="Filter kategori"
+                class="lg:col-span-3 w-full text-xs sm:text-sm px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-primary-500">
+            <option value="">Semua Kategori</option>
+            @foreach($categories as $cat)
+            <option value="{{ $cat }}" @selected($category === $cat)>{{ $cat }}</option>
+            @endforeach
+        </select>
+        <select name="featured" onchange="this.form.submit()" aria-label="Filter unggulan"
+                class="lg:col-span-2 w-full text-xs sm:text-sm px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-primary-500">
+            <option value="">Semua Status</option>
+            <option value="1" @selected($featured === '1')>Unggulan (Home)</option>
+            <option value="0" @selected($featured === '0')>Bukan Unggulan</option>
+        </select>
+        <div class="sm:col-span-2 lg:col-span-2 flex gap-2">
+            <button type="submit" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs transition">
+                <i class="fa-solid fa-filter"></i> Terapkan
+            </button>
+            @if($isFiltered)
+            <a href="{{ route('admin.features.index') }}" title="Reset filter" class="inline-flex items-center justify-center px-3 py-2.5 rounded-xl border border-slate-200 text-slate-500 hover:text-slate-800 hover:bg-slate-50 text-xs font-bold transition">
+                <i class="fa-solid fa-rotate-left"></i>
+            </a>
+            @endif
+        </div>
+    </div>
+    <p class="mt-3 text-[11px] text-slate-500">
+        @if($features->total())
+            Menampilkan {{ $features->firstItem() }}–{{ $features->lastItem() }} dari {{ $features->total() }} modul{{ $isFiltered ? ' sesuai filter' : '' }}.
+        @else
+            Tidak ada modul{{ $isFiltered ? ' yang sesuai filter' : '' }}.
+        @endif
+    </p>
+</form>
+
 <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
     <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs">
@@ -65,14 +108,20 @@
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="6" class="p-8 text-center text-slate-400">Belum ada fitur.</td>
+                    <td colspan="6" class="p-8 text-center text-slate-400">
+                        @if($isFiltered)
+                            Tidak ada modul yang cocok. <a href="{{ route('admin.features.index') }}" class="text-primary-600 font-bold hover:underline">Reset filter</a>
+                        @else
+                            Belum ada fitur.
+                        @endif
+                    </td>
                 </tr>
                 @endforelse
             </tbody>
         </table>
     </div>
     
-    @if(method_exists($features, 'links'))
+    @if($features->hasPages())
     <div class="p-4 border-t border-slate-100">
         {{ $features->links() }}
     </div>

@@ -26,5 +26,11 @@ class SupportService extends Model
         'is_active' => 'boolean',
         'order' => 'integer',
     ];
+
+    /** URL halaman detail layanan di portal publik. */
+    public function getDetailUrlAttribute(): string
+    {
+        return route('support.services.show', $this);
+    }
 }
 

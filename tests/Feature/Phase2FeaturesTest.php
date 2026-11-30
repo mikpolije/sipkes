@@ -115,23 +115,26 @@ class Phase2FeaturesTest extends TestCase
         ])->assertSessionHasErrors(['image' => 'Gambar fitur harus berupa file gambar.']);
 
         $big = UploadedFile::fake()->createWithContent('besar.png', base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='))->size(6000);
-        $this->admin()->post(route('admin.advantages.store'), [
-            'title' => 'Besar', 'description' => 'Deskripsi', 'image' => $big,
-        ])->assertSessionHasErrors(['image' => 'Ukuran Gambar keunggulan maksimal 5 MB.']);
+        $this->admin()->put(route('admin.features.update', $feature), [
+            'name' => $feature->name, 'description' => 'Deskripsi', 'image' => $big,
+        ])->assertSessionHasErrors(['image' => 'Ukuran Gambar fitur maksimal 5 MB.']);
     }
 
     public function test_advantage_service_and_profile_images_are_managed_and_shown(): void
     {
-        // Keunggulan
+        // Keunggulan: hanya teks, form tidak lagi memiliki input foto
+        $this->admin()->get(route('admin.advantages.create'))->assertOk()->assertDontSee('name="image"', false);
+        $this->admin()->get(route('admin.advantages.edit', Advantage::firstOrFail()))->assertOk()->assertDontSee('name="image"', false);
+
         $this->admin()->post(route('admin.advantages.store'), [
-            'title' => 'Keunggulan Bergambar', 'description' => '<p>Isi keunggulan.</p>', 'image' => $this->png(),
+            'title' => 'Keunggulan Teks', 'description' => '<p>Isi keunggulan.</p>', 'image' => $this->png(),
         ])->assertSessionHasNoErrors();
-        $adv = Advantage::where('title', 'Keunggulan Bergambar')->firstOrFail();
-        $this->track($adv->image);
-        $this->get('/keunggulan')->assertOk()->assertSee($adv->image_url, false);
+        $adv = Advantage::where('title', 'Keunggulan Teks')->firstOrFail();
+        $this->assertNull($adv->image);
+        $this->get('/keunggulan')->assertOk()->assertSee('Keunggulan Teks');
 
         $this->admin()->delete(route('admin.advantages.destroy', $adv));
-        Storage::disk('public')->assertMissing($adv->image);
+        $this->assertModelMissing($adv);
 
         // Layanan pendukung
         $srv = SupportService::firstOrFail();
@@ -143,7 +146,24 @@ class Phase2FeaturesTest extends TestCase
         $srv->refresh();
         $this->track($srv->image);
         $this->assertSame(['Satu', 'Dua'], $srv->benefits);
-        $this->get('/layanan-pendukung')->assertOk()->assertSee($srv->image_url, false);
+        $this->get('/layanan-pendukung')->assertOk()
+            ->assertSee($srv->image_url, false)
+            ->assertSee($srv->detail_url, false);
+
+        // Detail hanya menampilkan layanan yang dipilih + tombol kembali
+        $other = SupportService::where('id', '!=', $srv->id)->first();
+        $detail = $this->get($srv->detail_url)->assertOk()
+            ->assertSee($srv->title)
+            ->assertSee('Deskripsi layanan')
+            ->assertSee('Satu')
+            ->assertSee($srv->image_url, false)
+            ->assertSee('Kembali ke Daftar Layanan');
+        if ($other) {
+            $detail->assertDontSee('href="' . $other->detail_url . '"', false);
+        }
+        $srv->update(['is_active' => false]);
+        $this->get($srv->detail_url)->assertNotFound();
+        $srv->update(['is_active' => true]);
 
         // Profil
         $profile = Profile::firstOrFail();
@@ -415,6 +435,44 @@ class Phase2FeaturesTest extends TestCase
         $this->assertNull($banner->fresh()->image);
         Storage::disk('public')->assertMissing($hero);
         $this->get('/')->assertOk()->assertSee('SIP-Kes Cloud Ecosystem');
+    }
+
+    public function test_admin_feature_list_supports_search_filter_and_pagination(): void
+    {
+        $index = route('admin.features.index');
+
+        // Paginasi: 10 per halaman, link halaman membawa parameter filter
+        $total = Feature::count();
+        $this->admin()->get($index)->assertOk()->assertSee('dari ' . $total . ' modul');
+        if ($total > 10) {
+            $this->admin()->get($index . '?page=2')->assertOk()->assertSee('Menampilkan 11');
+        }
+
+        // Search berdasarkan nama
+        $target = Feature::orderBy('order')->firstOrFail();
+        $this->admin()->get($index . '?q=' . urlencode($target->name))->assertOk()
+            ->assertSee($target->name)
+            ->assertSee('sesuai filter');
+
+        // Filter kategori
+        $category = Feature::whereNotNull('category')->value('category');
+        $inCat = Feature::where('category', $category)->count();
+        $outCat = Feature::where('category', '!=', $category)->orderBy('order')->first();
+        $res = $this->admin()->get($index . '?category=' . urlencode($category))->assertOk()
+            ->assertSee('dari ' . $inCat . ' modul', false);
+        if ($outCat && $inCat <= 10) {
+            $res->assertDontSee(route('admin.features.edit', $outCat), false);
+        }
+
+        // Kombinasi search + kategori + unggulan
+        $combo = Feature::where('category', $target->category)->where('is_featured', $target->is_featured)
+            ->where('name', 'like', '%' . $target->name . '%')->count();
+        $this->admin()->get($index . '?' . http_build_query([
+            'q' => $target->name, 'category' => $target->category, 'featured' => $target->is_featured ? '1' : '0',
+        ]))->assertOk()->assertSee('dari ' . $combo . ' modul', false);
+
+        // Tidak ada hasil
+        $this->admin()->get($index . '?q=zzz-tidak-ada')->assertOk()->assertSee('Tidak ada modul yang cocok');
     }
 
     public function test_home_hides_article_section_without_published_articles(): void

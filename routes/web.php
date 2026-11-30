@@ -29,6 +29,8 @@ Route::get('/fitur/{feature:slug}', [PortalController::class, 'featureShow'])->n
 Route::get('/keunggulan', [PortalController::class, 'advantages'])->name('advantages');
 Route::get('/harga', [PortalController::class, 'pricing'])->name('pricing');
 Route::get('/layanan-pendukung', [PortalController::class, 'supportServices'])->name('support.services');
+Route::get('/layanan-pendukung/{supportService}', [PortalController::class, 'supportServiceShow'])
+    ->whereNumber('supportService')->name('support.services.show');
 Route::get('/berita', [PortalController::class, 'news'])->name('news');
 Route::get('/berita/{news:slug}', [PortalController::class, 'newsShow'])->name('news.show');
 Route::permanentRedirect('/galeri', '/berita'); // tautan lama Galeri

@@ -28,13 +28,11 @@ class AdvantageController extends Controller
             'title' => 'required|string|max:255',
             'icon' => 'nullable|string|max:100',
             'description' => ['required', 'string', new RichTextRequired('Deskripsi keunggulan')],
-            'image' => ImageUpload::RULE,
             'order' => 'nullable|integer',
-        ], ImageUpload::messages('image', 'Gambar keunggulan'));
+        ]);
 
         $validated['order'] = $validated['order'] ?? 0;
         $validated['description'] = RichText::clean($validated['description']);
-        $validated['image'] = ImageUpload::replace($request, null, 'advantages');
         Advantage::create($validated);
 
         return redirect()->route('admin.advantages.index')->with('success', 'Keunggulan baru berhasil ditambahkan!');
@@ -51,13 +49,11 @@ class AdvantageController extends Controller
             'title' => 'required|string|max:255',
             'icon' => 'nullable|string|max:100',
             'description' => ['required', 'string', new RichTextRequired('Deskripsi keunggulan')],
-            'image' => ImageUpload::RULE,
             'order' => 'nullable|integer',
-        ], ImageUpload::messages('image', 'Gambar keunggulan'));
+        ]);
 
         $validated['order'] = $validated['order'] ?? 0;
         $validated['description'] = RichText::clean($validated['description']);
-        $validated['image'] = ImageUpload::replace($request, $advantage->image, 'advantages');
         $advantage->update($validated);
         return redirect()->route('admin.advantages.index')->with('success', 'Keunggulan berhasil diperbarui!');
     }

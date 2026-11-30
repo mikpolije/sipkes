@@ -179,6 +179,26 @@ class PortalController extends Controller
         return view('frontend.support_services', compact('services', 'contact'));
     }
 
+    // Detail satu layanan pendukung
+    public function supportServiceShow(SupportService $supportService)
+    {
+        abort_unless($supportService->is_active, 404);
+
+        $service = $supportService;
+        $contact = ContactInfo::first();
+
+        Seo::page()
+            ->title($service->title . ' - Layanan Pendukung SIP-Kes')
+            ->description($service->summary, $service->description)
+            ->keywords(
+                [$service->title, 'layanan pendukung faskes', 'TeFa V-Kes Polije'],
+                $service->summary . ' ' . $service->description
+            )
+            ->image($service->image_url);
+
+        return view('frontend.support_service_show', compact('service', 'contact'));
+    }
+
     // Halaman Berita (sebelumnya Galeri)
     public function news(Request $request)
     {

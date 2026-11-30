@@ -46,6 +46,9 @@ class SeoController extends Controller
                 $urls[] = ['loc' => route('features.show', $f), 'lastmod' => $f->updated_at, 'changefreq' => 'monthly', 'priority' => '0.7'];
             }
         }
+        foreach (SupportService::where('is_active', true)->orderBy('order')->get(['id', 'updated_at']) as $s) {
+            $urls[] = ['loc' => route('support.services.show', $s), 'lastmod' => $s->updated_at, 'changefreq' => 'monthly', 'priority' => '0.6'];
+        }
         foreach ($news as $n) {
             $urls[] = ['loc' => route('news.show', $n), 'lastmod' => $n->updated_at ?? $n->date, 'changefreq' => 'monthly', 'priority' => '0.6'];
         }

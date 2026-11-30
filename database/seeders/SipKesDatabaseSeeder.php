@@ -53,7 +53,7 @@ class SipKesDatabaseSeeder extends Seeder
         Banner::updateOrCreate(
             ['id' => 1],
             [
-                'badge' => '🏥 Proposal SIP-Kes • TeFa V-Kes Politeknik Negeri Jember',
+                'badge' => '🏥 SIP-Kes • TeFa V-Kes Politeknik Negeri Jember',
                 'title' => 'Sistem Informasi Pelayanan Kesehatan (SIP-Kes)',
                 'subtitle' => 'Sebuah sistem rekam medis elektronik untuk manajemen data kesehatan di fasilitas pelayanan kesehatan tingkat pertama yang telah terintegrasi dengan SATUSEHAT dan bridging BPJS Kesehatan.',
                 'primary_btn_text' => 'Lihat Semua Fitur Lengkap',
