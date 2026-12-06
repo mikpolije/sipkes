@@ -68,6 +68,18 @@
         .rich-content hr { border: 0; border-top: 1px solid #e2e8f0; margin: 1.5em 0; }
         .rich-content.drop-cap > p:first-child::first-letter { float: left; font-size: 3.75rem; line-height: 0.85; font-weight: 900; color: #1d4ed8; margin-right: 0.75rem; margin-top: 0.375rem; }
         .rich-content.spacious > * + * { margin-top: 1.5rem; }
+        /* Responsif: kata/kode panjang (URL, nomor regulasi) tidak boleh mendorong layout keluar layar */
+        main p, main li, main h1, main h2, main h3, main h4, main blockquote, footer p, footer li { overflow-wrap: anywhere; }
+        img, video, iframe { max-width: 100%; }
+        /* Rata kanan-kiri menimbulkan celah lebar di kolom sempit: rata kiri di ponsel */
+        @media (max-width: 639px) { .text-justify { text-align: left; } }
+
+        /* Perangkat sentuh: perluas area ketuk tautan teks tanpa mengubah tampilan */
+        @media (pointer: coarse) {
+            nav[aria-label="Breadcrumb"] a, footer a, .tap-target { position: relative; }
+            nav[aria-label="Breadcrumb"] a::after, footer a::after, .tap-target::after { content: ""; position: absolute; inset: -10px -6px; }
+        }
+
         /* Dropdown "Konsultasi Sekarang" di navbar */
         .consult-menu { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-6px) scale(.98); transform-origin: top right; transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s; }
         .consult-menu.is-open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1); transition: opacity .18s ease, transform .18s ease, visibility 0s; }
@@ -79,15 +91,15 @@
 <body class="bg-white text-slate-800 antialiased flex flex-col min-h-screen">
 
     <!-- Top Info Bar -->
-    <div class="bg-primary-900 text-white text-xs py-2 px-4 border-b border-primary-800">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
-            <div class="flex items-center gap-4">
-                <span><i class="fa-solid fa-graduation-cap mr-1 text-primary-300"></i> Teaching Factory Inovasi Kesehatan (TeFa V-Kes) - Politeknik Negeri Jember</span>
+    <div class="bg-primary-900 text-white text-[11px] sm:text-xs py-2 px-4 border-b border-primary-800">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-1.5 md:gap-2">
+            <div class="flex items-center gap-4 text-center md:text-left">
+                <span><i class="fa-solid fa-graduation-cap mr-1 text-primary-300"></i> Teaching Factory Inovasi Kesehatan <span class="hidden sm:inline">(TeFa V-Kes) - Politeknik Negeri Jember</span><span class="sm:hidden">· Polije</span></span>
             </div>
-            <div class="flex items-center gap-4">
-                <a href="tel:081335512803" class="hover:text-primary-200 transition"><i class="fa-solid fa-phone mr-1"></i> 0813-3551-2803</a>
-                <a href="mailto:vkes@polije.ac.id" class="hover:text-primary-200 transition"><i class="fa-solid fa-envelope mr-1"></i> vkes@polije.ac.id</a>
-                <a href="{{ route('admin.login') }}" class="bg-primary-700 hover:bg-primary-600 text-white px-2.5 py-0.5 rounded text-[11px] font-medium transition"><i class="fa-solid fa-lock mr-1"></i> Login Admin</a>
+            <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+                <a href="tel:081335512803" class="hover:text-primary-200 transition whitespace-nowrap py-1"><i class="fa-solid fa-phone mr-1"></i> 0813-3551-2803</a>
+                <a href="mailto:vkes@polije.ac.id" class="hover:text-primary-200 transition whitespace-nowrap py-1"><i class="fa-solid fa-envelope mr-1"></i> vkes@polije.ac.id</a>
+                <a href="{{ route('admin.login') }}" class="bg-primary-700 hover:bg-primary-600 text-white px-2.5 py-1 sm:py-0.5 rounded text-[11px] font-medium transition whitespace-nowrap"><i class="fa-solid fa-lock mr-1"></i> Login Admin</a>
             </div>
         </div>
     </div>
@@ -95,27 +107,27 @@
     <!-- Main Navigation Header -->
     <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
+            <div class="flex justify-between items-center gap-2 h-16 sm:h-20">
                 <!-- Brand / Logo (Memakai Foto / Gambar) -->
-                <a href="{{ route('home') }}" class="flex items-center group py-2">
-                    <img src="{{ $siteLogo ?: asset('images/logo.png') }}" 
-                         alt="Logo Resmi SIP-Kes" data-no-preview 
-                         class="h-12 max-h-12 w-auto object-contain group-hover:scale-105 transition duration-300"
+                <a href="{{ route('home') }}" class="flex items-center group py-2 min-w-0 shrink">
+                    <img src="{{ $siteLogo ?: asset('images/logo.png') }}"
+                         alt="Logo Resmi SIP-Kes" data-no-preview
+                         class="h-9 min-[400px]:h-10 sm:h-12 lg:h-10 xl:h-12 max-h-12 w-auto max-w-full object-contain group-hover:scale-105 transition duration-300"
                          onerror="this.src='{{ asset('images/logo.png') }}'">
                 </a>
 
                 <!-- Desktop Menu (Dipersingkat & Rapi) -->
                 <nav class="hidden lg:flex items-center gap-1 xl:gap-2">
-                    <a href="{{ route('home') }}" class="px-3.5 py-2 text-sm font-semibold rounded-lg transition {{ request()->routeIs('home') ? 'text-primary-700 bg-primary-50' : 'text-slate-600 hover:text-primary-600 hover:bg-slate-50' }}">
+                    <a href="{{ route('home') }}" class="px-2.5 xl:px-3.5 py-2 text-sm font-semibold whitespace-nowrap rounded-lg transition {{ request()->routeIs('home') ? 'text-primary-700 bg-primary-50' : 'text-slate-600 hover:text-primary-600 hover:bg-slate-50' }}">
                         Beranda
                     </a>
-                    <a href="{{ route('profile') }}" class="px-3.5 py-2 text-sm font-semibold rounded-lg transition {{ request()->routeIs('profile') ? 'text-primary-700 bg-primary-50' : 'text-slate-600 hover:text-primary-600 hover:bg-slate-50' }}">
+                    <a href="{{ route('profile') }}" class="px-2.5 xl:px-3.5 py-2 text-sm font-semibold whitespace-nowrap rounded-lg transition {{ request()->routeIs('profile') ? 'text-primary-700 bg-primary-50' : 'text-slate-600 hover:text-primary-600 hover:bg-slate-50' }}">
                         Profil
                     </a>
 
                     <!-- Dropdown Fitur & Layanan -->
                     <div class="relative group">
-                        <button type="button" class="flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-lg transition {{ request()->routeIs('features', 'features.show', 'advantages', 'support.services') ? 'text-primary-700 bg-primary-50' : 'text-slate-600 hover:text-primary-600 hover:bg-slate-50' }}">
+                        <button type="button" class="flex items-center gap-1.5 px-2.5 xl:px-3.5 py-2 text-sm font-semibold whitespace-nowrap rounded-lg transition {{ request()->routeIs('features', 'features.show', 'advantages', 'support.services') ? 'text-primary-700 bg-primary-50' : 'text-slate-600 hover:text-primary-600 hover:bg-slate-50' }}">
                             <span>Fitur & Layanan</span>
                             <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200 group-hover:rotate-180"></i>
                         </button>
@@ -150,28 +162,29 @@
                         </div>
                     </div>
 
-                    <a href="{{ route('pricing') }}" class="px-3.5 py-2 text-sm font-semibold rounded-lg transition {{ request()->routeIs('pricing') ? 'text-primary-700 bg-primary-50' : 'text-slate-600 hover:text-primary-600 hover:bg-slate-50' }}">
+                    <a href="{{ route('pricing') }}" class="px-2.5 xl:px-3.5 py-2 text-sm font-semibold whitespace-nowrap rounded-lg transition {{ request()->routeIs('pricing') ? 'text-primary-700 bg-primary-50' : 'text-slate-600 hover:text-primary-600 hover:bg-slate-50' }}">
                         Paket Harga
                     </a>
-                    <a href="{{ route('news') }}" class="px-3.5 py-2 text-sm font-semibold rounded-lg transition {{ request()->routeIs('news', 'news.show') ? 'text-primary-700 bg-primary-50' : 'text-slate-600 hover:text-primary-600 hover:bg-slate-50' }}">
+                    <a href="{{ route('news') }}" class="px-2.5 xl:px-3.5 py-2 text-sm font-semibold whitespace-nowrap rounded-lg transition {{ request()->routeIs('news', 'news.show') ? 'text-primary-700 bg-primary-50' : 'text-slate-600 hover:text-primary-600 hover:bg-slate-50' }}">
                         Berita
                     </a>
-                    <a href="{{ route('articles') }}" class="px-3.5 py-2 text-sm font-semibold rounded-lg transition {{ request()->routeIs('articles', 'articles.show') ? 'text-primary-700 bg-primary-50' : 'text-slate-600 hover:text-primary-600 hover:bg-slate-50' }}">
+                    <a href="{{ route('articles') }}" class="px-2.5 xl:px-3.5 py-2 text-sm font-semibold whitespace-nowrap rounded-lg transition {{ request()->routeIs('articles', 'articles.show') ? 'text-primary-700 bg-primary-50' : 'text-slate-600 hover:text-primary-600 hover:bg-slate-50' }}">
                         Artikel
                     </a>
-                    <a href="{{ route('contact') }}" class="px-3.5 py-2 text-sm font-semibold rounded-lg transition {{ request()->routeIs('contact') ? 'text-primary-700 bg-primary-50' : 'text-slate-600 hover:text-primary-600 hover:bg-slate-50' }}">
+                    <a href="{{ route('contact') }}" class="px-2.5 xl:px-3.5 py-2 text-sm font-semibold whitespace-nowrap rounded-lg transition {{ request()->routeIs('contact') ? 'text-primary-700 bg-primary-50' : 'text-slate-600 hover:text-primary-600 hover:bg-slate-50' }}">
                         Kontak
                     </a>
                 </nav>
 
                 <!-- Action Button -->
-                <div class="flex items-center gap-2.5 ml-auto lg:ml-0">
+                <div class="flex items-center gap-2.5 ml-auto lg:ml-0 shrink-0">
                     <!-- Konsultasi Sekarang (dropdown kontak) -->
                     <div id="consult-dropdown" class="sm:relative">
                         <button type="button" id="consult-btn" aria-haspopup="true" aria-expanded="false" aria-controls="consult-menu"
                                 class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-white bg-primary-600 hover:bg-primary-700 rounded-xl shadow-sm shadow-primary-600/30 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2">
                             <i class="fa-brands fa-whatsapp text-base"></i>
-                            <span>Konsultasi<span class="hidden sm:inline"> Sekarang</span></span>
+                            <span class="hidden min-[360px]:inline whitespace-nowrap">Konsultasi<span class="hidden sm:inline lg:hidden xl:inline"> Sekarang</span></span>
+                            <span class="sr-only min-[360px]:hidden">Konsultasi Sekarang</span>
                             <i id="consult-caret" class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200"></i>
                         </button>
 
@@ -218,7 +231,7 @@
 
                 <!-- Mobile Menu Button -->
                 <div class="flex lg:hidden ml-1">
-                    <button type="button" id="mobile-menu-btn" class="p-2 rounded-lg text-slate-600 hover:text-primary-600 hover:bg-slate-100">
+                    <button type="button" id="mobile-menu-btn" aria-label="Buka menu navigasi" aria-controls="mobile-menu" class="w-11 h-11 flex items-center justify-center rounded-lg text-slate-600 hover:text-primary-600 hover:bg-slate-100">
                         <i class="fa-solid fa-bars text-xl"></i>
                     </button>
                 </div>

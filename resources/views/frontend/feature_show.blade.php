@@ -16,9 +16,9 @@
     <div class="max-w-7xl mx-auto">
         <!-- Breadcrumb -->
         <nav class="flex flex-wrap items-center gap-2 text-xs text-primary-200 mb-6" aria-label="Breadcrumb">
-            <a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a>
+            <a href="{{ route('home') }}" class="tap-target hover:text-white transition">Beranda</a>
             <i class="fa-solid fa-chevron-right text-[9px] text-primary-400"></i>
-            <a href="{{ route('features') }}" class="hover:text-white transition">Fitur & Modul</a>
+            <a href="{{ route('features') }}" class="tap-target hover:text-white transition">Fitur & Modul</a>
             <i class="fa-solid fa-chevron-right text-[9px] text-primary-400"></i>
             <span class="text-white font-semibold">{{ $feature->name }}</span>
         </nav>
@@ -193,7 +193,7 @@
         <div class="mt-14">
             <div class="flex items-end justify-between mb-6">
                 <h2 class="text-xl font-extrabold text-slate-900">Fitur Terkait</h2>
-                <a href="{{ route('features') }}" class="text-sm font-bold text-primary-600 hover:text-primary-700">
+                <a href="{{ route('features') }}" class="tap-target text-sm font-bold text-primary-600 hover:text-primary-700">
                     <i class="fa-solid fa-arrow-left text-xs mr-1"></i> Kembali ke Semua Fitur
                 </a>
             </div>

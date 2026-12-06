@@ -92,7 +92,7 @@
         </form>
 
         <div class="mt-8 pt-6 border-t border-slate-100 text-center">
-            <a href="{{ route('home') }}" class="text-xs font-bold text-primary-600 hover:text-primary-700">
+            <a href="{{ route('home') }}" class="tap-target text-xs font-bold text-primary-600 hover:text-primary-700">
                 &larr; Kembali ke Website Publik SIP-Kes
             </a>
         </div>

@@ -27,16 +27,16 @@
             <form action="{{ route('admin.galleries.category.destroy', $cat) }}" method="POST" class="inline" onsubmit="return confirm('Hapus kategori ini?');">
                 @csrf
                 @method('DELETE')
-                <button type="submit" class="text-slate-400 hover:text-red-500 ml-1"><i class="fa-solid fa-xmark text-xs"></i></button>
+                <button type="submit" class="tap-target text-slate-400 hover:text-red-500 ml-1" aria-label="Hapus kategori {{ $cat->name }}"><i class="fa-solid fa-xmark text-xs"></i></button>
             </form>
         </div>
         @endforeach
     </div>
 
-    <form action="{{ route('admin.galleries.category.store') }}" method="POST" class="flex items-center gap-2 max-w-sm">
+    <form action="{{ route('admin.galleries.category.store') }}" method="POST" class="flex items-center gap-2 w-full max-w-sm">
         @csrf
-        <input type="text" name="name" required placeholder="Tambah Kategori Baru..." class="flex-1 text-xs px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-500">
-        <button type="submit" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs rounded-xl transition">
+        <input type="text" name="name" required placeholder="Tambah Kategori Baru..." class="flex-1 min-w-0 text-xs px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-500">
+        <button type="submit" class="shrink-0 px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs rounded-xl transition">
             Tambah
         </button>
     </form>
@@ -72,7 +72,7 @@
 
         <div class="p-4 pt-0 flex items-center justify-end gap-3 text-xs border-t border-slate-100">
             <a href="{{ $g->detail_url }}" target="_blank" class="text-slate-500 hover:text-slate-800 font-bold">Lihat</a>
-            <a href="{{ route('admin.galleries.edit', $g) }}" class="text-primary-600 hover:text-primary-800 font-bold">Edit</a>
+            <a href="{{ route('admin.galleries.edit', $g) }}" class="tap-target text-primary-600 hover:text-primary-800 font-bold">Edit</a>
             <form action="{{ route('admin.galleries.destroy', $g) }}" method="POST" class="inline" onsubmit="return confirm('Hapus berita ini?');">
                 @csrf
                 @method('DELETE')

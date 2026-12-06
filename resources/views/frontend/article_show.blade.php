@@ -38,11 +38,11 @@
     <div class="relative max-w-5xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-36 sm:pb-44">
         <!-- Breadcrumb -->
         <nav class="flex flex-wrap items-center gap-2 text-xs text-primary-200 mb-8" aria-label="Breadcrumb">
-            <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 hover:text-white transition">
+            <a href="{{ route('home') }}" class="tap-target inline-flex items-center gap-1.5 hover:text-white transition">
                 <i class="fa-solid fa-house text-[10px]"></i> Beranda
             </a>
             <i class="fa-solid fa-chevron-right text-[9px] text-primary-400"></i>
-            <a href="{{ route('articles') }}" class="hover:text-white transition">Artikel</a>
+            <a href="{{ route('articles') }}" class="tap-target hover:text-white transition">Artikel</a>
             <i class="fa-solid fa-chevron-right text-[9px] text-primary-400"></i>
             <span class="text-white/90 font-semibold line-clamp-1 max-w-[60vw] sm:max-w-md">{{ $article->title }}</span>
         </nav>

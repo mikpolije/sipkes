@@ -24,7 +24,7 @@
             <div class="relative bg-white rounded-3xl p-8 border {{ str_contains($plan->slug, 'klinik-pratama') ? 'border-primary-500 shadow-2xl ring-2 ring-primary-500/20' : 'border-slate-200 shadow-sm' }} flex flex-col justify-between">
                 
                 @if($plan->badge)
-                <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-xs font-black uppercase tracking-wider {{ str_contains($plan->slug, 'klinik-pratama') ? 'bg-primary-600 text-white' : 'bg-slate-800 text-white' }} shadow-md">
+                <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 w-max max-w-[calc(100%-2rem)] truncate px-3 sm:px-4 py-1 rounded-full text-[10px] sm:text-xs font-black uppercase tracking-wider {{ str_contains($plan->slug, 'klinik-pratama') ? 'bg-primary-600 text-white' : 'bg-slate-800 text-white' }} shadow-md">
                     {{ $plan->badge }}
                 </div>
                 @endif

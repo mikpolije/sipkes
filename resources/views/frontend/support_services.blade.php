@@ -18,7 +18,7 @@
 <!-- Daftar Layanan -->
 <section class="py-16 bg-slate-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 {{ $services->count() <= 2 ? 'max-w-4xl mx-auto' : 'lg:grid-cols-3' }}">
             @forelse($services as $srv)
             <a href="{{ $srv->detail_url }}" class="group flex flex-col bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-primary-200 transition duration-300">
                 @if($srv->hasValidImage())

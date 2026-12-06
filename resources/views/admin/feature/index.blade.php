@@ -60,13 +60,13 @@
 
 <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
     <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-xs">
+        <table class="table-cards w-full text-left border-collapse text-xs">
             <thead>
                 <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider">
                     <th class="p-4 w-12 text-center">Urutan</th>
                     <th class="p-4">Nama Fitur</th>
                     <th class="p-4">Kategori</th>
-                    <th class="p-4">Deskripsi</th>
+                    <th class="p-4 hidden lg:table-cell">Deskripsi</th>
                     <th class="p-4 text-center">Unggulan (Home)</th>
                     <th class="p-4 text-center w-28">Aksi</th>
                 </tr>
@@ -74,7 +74,7 @@
             <tbody class="divide-y divide-slate-100">
                 @forelse($features as $feat)
                 <tr class="hover:bg-slate-50 transition">
-                    <td class="p-4 text-center font-bold text-slate-500">{{ $feat->order }}</td>
+                    <td class="p-4 text-center font-bold text-slate-500 tc-hide-sm">{{ $feat->order }}</td>
                     <td class="p-4">
                         <div class="flex items-center gap-2.5">
                             <div class="w-8 h-8 rounded-lg bg-primary-50 text-primary-600 flex items-center justify-center shrink-0">
@@ -83,22 +83,22 @@
                             <span class="font-bold text-slate-800">{{ $feat->name }}</span>
                         </div>
                     </td>
-                    <td class="p-4">
-                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-slate-100 text-slate-600">
+                    <td class="p-4" data-label="Kategori">
+                        <span class="inline-block whitespace-nowrap px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-slate-100 text-slate-600">
                             {{ $feat->category ?? '-' }}
                         </span>
                     </td>
-                    <td class="p-4 text-slate-600 max-w-xs">{{ \App\Support\RichText::plain($feat->description, 75) }}</td>
-                    <td class="p-4 text-center">
+                    <td class="p-4 text-slate-600 max-w-xs tc-hide-sm hidden lg:table-cell">{{ \App\Support\RichText::plain($feat->description, 75) }}</td>
+                    <td class="p-4 text-center" data-label="Unggulan (Home)">
                         @if($feat->is_featured)
                         <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-green-100 text-green-700">Ya</span>
                         @else
                         <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500">Tidak</span>
                         @endif
                     </td>
-                    <td class="p-4 text-center space-x-2">
+                    <td class="p-4 text-center space-x-2 whitespace-nowrap tc-actions">
                         <a href="{{ $feat->detail_url }}" target="_blank" class="text-slate-500 hover:text-slate-800 font-bold">Lihat</a>
-                        <a href="{{ route('admin.features.edit', $feat) }}" class="text-primary-600 hover:text-primary-800 font-bold">Edit</a>
+                        <a href="{{ route('admin.features.edit', $feat) }}" class="tap-target text-primary-600 hover:text-primary-800 font-bold">Edit</a>
                         <form action="{{ route('admin.features.destroy', $feat) }}" method="POST" class="inline" onsubmit="return confirm('Hapus fitur ini?');">
                             @csrf
                             @method('DELETE')
@@ -110,7 +110,7 @@
                 <tr>
                     <td colspan="6" class="p-8 text-center text-slate-400">
                         @if($isFiltered)
-                            Tidak ada modul yang cocok. <a href="{{ route('admin.features.index') }}" class="text-primary-600 font-bold hover:underline">Reset filter</a>
+                            Tidak ada modul yang cocok. <a href="{{ route('admin.features.index') }}" class="tap-target text-primary-600 font-bold hover:underline">Reset filter</a>
                         @else
                             Belum ada fitur.
                         @endif

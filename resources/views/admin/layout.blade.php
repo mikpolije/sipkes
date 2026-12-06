@@ -37,16 +37,55 @@
     
     <style>
         body { font-family: 'Inter', sans-serif; }
+
+        /* Responsif: teks panjang tidak boleh mendorong layout keluar layar */
+        main p, main h3, main h4, main label, main li { overflow-wrap: anywhere; }
+        img, video, iframe { max-width: 100%; }
+
+        /* Sidebar off-canvas: sembunyikan dari fokus keyboard saat tertutup */
+        @media (max-width: 1023px) {
+            #admin-sidebar { transition: transform .3s ease-out, visibility 0s linear .3s; }
+            #admin-sidebar.-translate-x-full { visibility: hidden; }
+            #admin-sidebar:not(.-translate-x-full) { visibility: visible; transition: transform .3s ease-out, visibility 0s; }
+        }
+
+        /* Tabel data → kartu bertumpuk di layar < 768px (tambahkan class "table-cards" pada <table>) */
+        @media (max-width: 767px) {
+            .table-cards thead { display: none; }
+            .table-cards, .table-cards tbody, .table-cards tr, .table-cards td { display: block; width: 100%; }
+            .table-cards tr { padding: 14px 16px; }
+            .table-cards td { padding: 5px 0 !important; border: 0; text-align: left !important; max-width: none !important; }
+            .table-cards td[data-label] { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+            .table-cards td[data-label]::before { content: attr(data-label); flex-shrink: 0; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #94a3b8; }
+            .table-cards td.tc-actions { margin-top: 8px; padding-top: 10px !important; border-top: 1px dashed #e2e8f0; }
+            .table-cards td.tc-actions > div, .table-cards td.tc-actions { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 4px 14px; white-space: normal; }
+            .table-cards td.tc-hide-sm { display: none; }
+            .table-cards td[colspan] { text-align: center !important; padding: 32px 0 !important; }
+        }
+
+        /* Perangkat sentuh: tombol aksi tabel & tautan teks lebih mudah diketuk */
+        @media (pointer: coarse), (max-width: 767px) {
+            table td a, table td button { display: inline-flex; align-items: center; min-height: 36px; padding-inline: 4px; }
+            input[type="checkbox"], input[type="radio"] { width: 1.15rem; height: 1.15rem; }
+            .tap-target { position: relative; }
+            .tap-target::after { content: ""; position: absolute; inset: -10px -6px; }
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col lg:flex-row">
 
     @auth('admin')
     <!-- Admin Sidebar -->
-    <aside class="w-full lg:w-64 bg-slate-900 text-slate-300 flex-shrink-0 flex flex-col justify-between border-r border-slate-800">
+    <!-- Backdrop sidebar (mobile/tablet) -->
+    <div id="admin-sidebar-backdrop" class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm hidden lg:hidden" aria-hidden="true"></div>
+
+    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] -translate-x-full transition-transform duration-300 ease-out overflow-y-auto overscroll-contain lg:static lg:z-auto lg:w-64 lg:max-w-none lg:translate-x-0 lg:overflow-visible bg-slate-900 text-slate-300 flex-shrink-0 flex flex-col justify-between border-r border-slate-800">
         <div>
             <!-- Sidebar Header -->
-            <div class="h-20 flex items-center px-6 border-b border-slate-800 gap-3">
+            <div class="h-16 lg:h-20 flex items-center px-6 border-b border-slate-800 gap-3">
+                <button type="button" id="admin-sidebar-close" class="lg:hidden order-last ml-auto w-10 h-10 -mr-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 flex items-center justify-center" aria-label="Tutup menu">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
                 @if($siteLogo)
                     <div class="bg-white p-2 rounded-xl flex items-center justify-center">
                         <img src="{{ $siteLogo }}" alt="SIP-Kes Logo" data-no-preview class="h-7 w-auto object-contain">
@@ -138,19 +177,22 @@
         
         @auth('admin')
         <!-- Topbar -->
-        <header class="h-20 bg-white border-b border-slate-200 px-6 sm:px-8 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <h2 class="text-lg font-bold text-slate-800">@yield('page_title', 'Dashboard')</h2>
+        <header class="sticky top-0 z-30 lg:static h-16 lg:h-20 bg-white border-b border-slate-200 px-4 sm:px-8 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                <button type="button" id="admin-sidebar-btn" class="lg:hidden w-10 h-10 -ml-2 shrink-0 rounded-lg text-slate-600 hover:text-primary-600 hover:bg-slate-100 flex items-center justify-center" aria-label="Buka menu" aria-controls="admin-sidebar" aria-expanded="false">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+                <h2 class="text-base sm:text-lg font-bold text-slate-800 truncate">@yield('page_title', 'Dashboard')</h2>
             </div>
-            <div class="flex items-center gap-4">
-                <a href="{{ route('home') }}" target="_blank" class="text-xs font-bold text-primary-600 hover:text-primary-700 flex items-center gap-1.5">
-                    <i class="fa-solid fa-globe"></i> Lihat Web
+            <div class="flex items-center gap-4 shrink-0">
+                <a href="{{ route('home') }}" target="_blank" class="text-xs font-bold text-primary-600 hover:text-primary-700 flex items-center gap-1.5 py-2" title="Lihat Web">
+                    <i class="fa-solid fa-globe text-sm"></i> <span class="hidden sm:inline">Lihat Web</span>
                 </a>
             </div>
         </header>
         @endauth
 
-        <main class="p-6 sm:p-8 flex-1">
+        <main class="p-4 sm:p-6 lg:p-8 flex-1 min-w-0">
             <!-- Global Flash Alert Messages -->
             @if(session('success'))
             <div class="mb-6 p-4 rounded-xl bg-green-50 border border-green-200 text-green-800 text-xs sm:text-sm flex items-center gap-2">
@@ -171,6 +213,27 @@
     </div>
 
     @auth('admin')
+    <script>
+        // Sidebar off-canvas untuk layar < 1024px
+        (function () {
+            const sb = document.getElementById('admin-sidebar');
+            const bd = document.getElementById('admin-sidebar-backdrop');
+            const openBtn = document.getElementById('admin-sidebar-btn');
+            const closeBtn = document.getElementById('admin-sidebar-close');
+            if (!sb || !openBtn) return;
+            const set = (open) => {
+                sb.classList.toggle('-translate-x-full', !open);
+                bd.classList.toggle('hidden', !open);
+                document.body.classList.toggle('overflow-hidden', open);
+                openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            };
+            openBtn.addEventListener('click', () => set(true));
+            closeBtn && closeBtn.addEventListener('click', () => set(false));
+            bd.addEventListener('click', () => set(false));
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+            window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) set(false); });
+        })();
+    </script>
     @include('admin.partials.editor')
     @endauth
     @include('partials.lightbox')

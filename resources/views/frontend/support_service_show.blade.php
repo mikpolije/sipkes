@@ -15,9 +15,9 @@
 <section class="bg-primary-900 text-white py-12 sm:py-16 px-4">
     <div class="max-w-7xl mx-auto">
         <nav class="flex flex-wrap items-center gap-2 text-xs text-primary-200 mb-6" aria-label="Breadcrumb">
-            <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 hover:text-white transition"><i class="fa-solid fa-house text-[10px]"></i> Beranda</a>
+            <a href="{{ route('home') }}" class="tap-target inline-flex items-center gap-1.5 hover:text-white transition"><i class="fa-solid fa-house text-[10px]"></i> Beranda</a>
             <i class="fa-solid fa-chevron-right text-[9px] text-primary-400"></i>
-            <a href="{{ route('support.services') }}" class="hover:text-white transition">Layanan Pendukung</a>
+            <a href="{{ route('support.services') }}" class="tap-target hover:text-white transition">Layanan Pendukung</a>
             <i class="fa-solid fa-chevron-right text-[9px] text-primary-400"></i>
             <span class="text-white/90 font-semibold line-clamp-1">{{ $service->title }}</span>
         </nav>

@@ -42,18 +42,18 @@
                 </div>
 
                 <!-- Key Badges -->
-                <div class="pt-6 border-t border-slate-100 grid grid-cols-3 gap-4 text-center sm:text-left">
+                <div class="pt-6 border-t border-slate-100 grid grid-cols-3 gap-2 sm:gap-4 text-center sm:text-left">
                     <div>
-                        <div class="text-2xl font-black text-primary-700">100%</div>
-                        <div class="text-xs text-slate-500 font-medium">Patuh PMK 24/2022</div>
+                        <div class="text-sm min-[380px]:text-base sm:text-2xl font-black text-primary-700 leading-tight">100%</div>
+                        <div class="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5">Patuh PMK 24/2022</div>
                     </div>
                     <div>
-                        <div class="text-2xl font-black text-primary-700">SATUSEHAT</div>
-                        <div class="text-xs text-slate-500 font-medium">Bridging Resmi Kemenkes</div>
+                        <div class="text-sm min-[380px]:text-base sm:text-2xl font-black text-primary-700 leading-tight">SATUSEHAT</div>
+                        <div class="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5">Bridging Resmi Kemenkes</div>
                     </div>
                     <div>
-                        <div class="text-2xl font-black text-primary-700">BPJS</div>
-                        <div class="text-xs text-slate-500 font-medium">Koneksi PCare Siap Pakai</div>
+                        <div class="text-sm min-[380px]:text-base sm:text-2xl font-black text-primary-700 leading-tight">BPJS</div>
+                        <div class="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5">Koneksi PCare Siap Pakai</div>
                     </div>
                 </div>
             </div>
@@ -177,7 +177,7 @@
                 </div>
 
                 <div class="pt-2">
-                    <a href="{{ route('profile') }}" class="inline-flex items-center gap-2 text-sm font-bold text-primary-700 hover:text-primary-800 transition">
+                    <a href="{{ route('profile') }}" class="tap-target inline-flex items-center gap-2 text-sm font-bold text-primary-700 hover:text-primary-800 transition">
                         Pelajari Profil Selengkapnya <i class="fa-solid fa-arrow-right"></i>
                     </a>
                 </div>
@@ -253,7 +253,7 @@
         </div>
 
         <div class="text-center mt-10">
-            <a href="{{ route('advantages') }}" class="inline-flex items-center gap-2 text-sm font-bold text-primary-700 hover:text-primary-800 transition">
+            <a href="{{ route('advantages') }}" class="tap-target inline-flex items-center gap-2 text-sm font-bold text-primary-700 hover:text-primary-800 transition">
                 Lihat Rincian Seluruh Keunggulan <i class="fa-solid fa-arrow-right"></i>
             </a>
         </div>

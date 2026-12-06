@@ -30,7 +30,7 @@
         </div>
 
         <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-end gap-3 text-xs">
-            <a href="{{ route('admin.advantages.edit', $adv) }}" class="text-primary-600 hover:text-primary-800 font-bold">Edit</a>
+            <a href="{{ route('admin.advantages.edit', $adv) }}" class="tap-target text-primary-600 hover:text-primary-800 font-bold">Edit</a>
             <form action="{{ route('admin.advantages.destroy', $adv) }}" method="POST" class="inline" onsubmit="return confirm('Hapus keunggulan ini?');">
                 @csrf
                 @method('DELETE')

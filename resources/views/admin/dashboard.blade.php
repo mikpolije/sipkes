@@ -11,7 +11,7 @@
         <div>
             <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Fitur & Modul</p>
             <h3 class="text-2xl font-black text-slate-800 mt-1">{{ $stats['features'] }}</h3>
-            <a href="{{ route('admin.features.index') }}" class="text-xs text-primary-600 font-bold hover:underline mt-2 inline-block">Kelola Fitur &rarr;</a>
+            <a href="{{ route('admin.features.index') }}" class="tap-target text-xs text-primary-600 font-bold hover:underline mt-2 inline-block">Kelola Fitur &rarr;</a>
         </div>
         <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl">
             <i class="fa-solid fa-list-check"></i>
@@ -22,7 +22,7 @@
         <div>
             <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Keunggulan</p>
             <h3 class="text-2xl font-black text-slate-800 mt-1">{{ $stats['advantages'] }}</h3>
-            <a href="{{ route('admin.advantages.index') }}" class="text-xs text-primary-600 font-bold hover:underline mt-2 inline-block">Kelola Keunggulan &rarr;</a>
+            <a href="{{ route('admin.advantages.index') }}" class="tap-target text-xs text-primary-600 font-bold hover:underline mt-2 inline-block">Kelola Keunggulan &rarr;</a>
         </div>
         <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">
             <i class="fa-solid fa-award"></i>
@@ -33,7 +33,7 @@
         <div>
             <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Paket Langganan</p>
             <h3 class="text-2xl font-black text-slate-800 mt-1">{{ $stats['pricing_plans'] }}</h3>
-            <a href="{{ route('admin.pricing.index') }}" class="text-xs text-primary-600 font-bold hover:underline mt-2 inline-block">Kelola Harga &rarr;</a>
+            <a href="{{ route('admin.pricing.index') }}" class="tap-target text-xs text-primary-600 font-bold hover:underline mt-2 inline-block">Kelola Harga &rarr;</a>
         </div>
         <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl">
             <i class="fa-solid fa-tags"></i>
@@ -49,7 +49,7 @@
                 <span class="text-xs font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full ml-1">{{ $stats['articles_draft'] }} Draf</span>
                 @endif
             </h3>
-            <a href="{{ route('admin.articles.index') }}" class="text-xs text-primary-600 font-bold hover:underline mt-2 inline-block">Kelola Artikel &rarr;</a>
+            <a href="{{ route('admin.articles.index') }}" class="tap-target text-xs text-primary-600 font-bold hover:underline mt-2 inline-block">Kelola Artikel &rarr;</a>
         </div>
         <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-xl">
             <i class="fa-solid fa-file-pen"></i>
@@ -65,7 +65,7 @@
                 <span class="text-xs font-bold text-red-600 bg-red-100 px-2 py-0.5 rounded-full ml-1">{{ $stats['messages_unread'] }} Baru</span>
                 @endif
             </h3>
-            <a href="{{ route('admin.contact.index') }}" class="text-xs text-primary-600 font-bold hover:underline mt-2 inline-block">Lihat Pesan &rarr;</a>
+            <a href="{{ route('admin.contact.index') }}" class="tap-target text-xs text-primary-600 font-bold hover:underline mt-2 inline-block">Lihat Pesan &rarr;</a>
         </div>
         <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
             <i class="fa-solid fa-envelope-open-text"></i>
@@ -100,12 +100,12 @@
     
     <!-- Left: Latest Messages -->
     <div class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
-        <div class="flex items-center justify-between mb-6">
-            <div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+            <div class="min-w-0">
                 <h3 class="text-lg font-bold text-slate-800">Pesan & Permintaan Faskes Terbaru</h3>
                 <p class="text-xs text-slate-500">Pesan formulir yang dikirim oleh pengunjung melalui website.</p>
             </div>
-            <a href="{{ route('admin.contact.index') }}" class="text-xs font-bold text-primary-600 hover:underline">Lihat Semua &rarr;</a>
+            <a href="{{ route('admin.contact.index') }}" class="tap-target text-xs font-bold text-primary-600 hover:underline whitespace-nowrap shrink-0">Lihat Semua &rarr;</a>
         </div>
 
         <div class="divide-y divide-slate-100">

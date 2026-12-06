@@ -77,7 +77,7 @@
 <!-- Daftar Artikel -->
 <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
     <div class="overflow-x-auto">
-        <table class="w-full text-xs text-left">
+        <table class="table-cards w-full text-xs text-left">
             <thead class="bg-slate-50 text-slate-500 uppercase tracking-wider text-[10px]">
                 <tr>
                     <th class="p-4">Artikel</th>
@@ -91,7 +91,7 @@
                 @forelse($articles as $art)
                 <tr class="hover:bg-slate-50/60">
                     <td class="p-4">
-                        <div class="flex items-center gap-3 min-w-[220px]">
+                        <div class="flex items-center gap-3 md:min-w-[220px]">
                             <div class="w-16 h-11 rounded-lg overflow-hidden bg-slate-100 shrink-0 flex items-center justify-center">
                                 @if($art->hasValidCover())
                                     <img src="{{ $art->cover_url }}" alt="{{ $art->title }}" class="w-full h-full object-cover">
@@ -107,17 +107,17 @@
                             </div>
                         </div>
                     </td>
-                    <td class="p-4 hidden md:table-cell text-slate-600">{{ $art->category?->name ?? '—' }}</td>
-                    <td class="p-4">
+                    <td class="p-4 hidden md:table-cell text-slate-600" data-label="Kategori">{{ $art->category?->name ?? '—' }}</td>
+                    <td class="p-4" data-label="Status">
                         <span class="inline-block px-2.5 py-1 rounded-full border text-[10px] font-bold uppercase {{ $badge[$art->state] }}">{{ $art->state_label }}</span>
                     </td>
-                    <td class="p-4 hidden md:table-cell text-slate-600 whitespace-nowrap">
+                    <td class="p-4 hidden md:table-cell text-slate-600 whitespace-nowrap" data-label="Publikasi">
                         {{ $art->published_at ? $art->published_at->locale('id')->isoFormat('D MMM Y, HH:mm') : '—' }}
                     </td>
-                    <td class="p-4">
+                    <td class="p-4 tc-actions">
                         <div class="flex items-center justify-end gap-3 whitespace-nowrap font-bold">
-                            <a href="{{ route('admin.articles.preview', $art) }}" target="_blank" class="text-slate-500 hover:text-slate-800">Pratinjau</a>
-                            <a href="{{ route('admin.articles.edit', $art) }}" class="text-primary-600 hover:text-primary-800">Edit</a>
+                            <a href="{{ route('admin.articles.preview', $art) }}" target="_blank" class="tap-target text-slate-500 hover:text-slate-800">Pratinjau</a>
+                            <a href="{{ route('admin.articles.edit', $art) }}" class="tap-target text-primary-600 hover:text-primary-800">Edit</a>
                             <form action="{{ route('admin.articles.publish', $art) }}" method="POST" class="inline">
                                 @csrf
                                 @method('PATCH')

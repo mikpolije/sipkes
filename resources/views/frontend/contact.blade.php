@@ -38,7 +38,7 @@
                         <div>
                             <p class="text-xs text-slate-400 font-semibold uppercase">Nomor Telepon / WhatsApp</p>
                             <p class="text-sm font-bold text-slate-800">{{ $contact->phone ?? '0813-3551-2803' }}</p>
-                            <a href="https://wa.me/6281335512803?text=Halo%20Admin%20SIP-Kes" target="_blank" class="text-xs text-primary-600 font-bold hover:underline mt-1 inline-block">Kirim Pesan WhatsApp &rarr;</a>
+                            <a href="https://wa.me/6281335512803?text=Halo%20Admin%20SIP-Kes" target="_blank" class="tap-target text-xs text-primary-600 font-bold hover:underline mt-1 inline-block">Kirim Pesan WhatsApp &rarr;</a>
                         </div>
                     </div>
 
@@ -49,7 +49,7 @@
                         <div>
                             <p class="text-xs text-slate-400 font-semibold uppercase">Email Resmi</p>
                             <p class="text-sm font-bold text-slate-800">{{ $contact->email ?? 'vkes@polije.ac.id' }}</p>
-                            <a href="mailto:vkes@polije.ac.id" class="text-xs text-primary-600 font-bold hover:underline mt-1 inline-block">Kirim Email Surat Resmi &rarr;</a>
+                            <a href="mailto:vkes@polije.ac.id" class="tap-target text-xs text-primary-600 font-bold hover:underline mt-1 inline-block">Kirim Email Surat Resmi &rarr;</a>
                         </div>
                     </div>
 

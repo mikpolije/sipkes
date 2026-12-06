@@ -36,7 +36,7 @@
         </div>
 
         <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3 text-xs">
-            <a href="{{ route('admin.support-services.edit', $srv) }}" class="text-primary-600 hover:text-primary-800 font-bold">Edit</a>
+            <a href="{{ route('admin.support-services.edit', $srv) }}" class="tap-target text-primary-600 hover:text-primary-800 font-bold">Edit</a>
             <form action="{{ route('admin.support-services.destroy', $srv) }}" method="POST" class="inline" onsubmit="return confirm('Hapus layanan ini?');">
                 @csrf
                 @method('DELETE')
