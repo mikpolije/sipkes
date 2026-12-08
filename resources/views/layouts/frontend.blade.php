@@ -6,6 +6,7 @@
 
     <!-- Meta & SEO (otomatis, lihat App\Support\Seo) -->
     @include('partials.seo')
+    @include('partials.favicon')
     @stack('meta')
     
     <!-- Tailwind CSS CDN -->

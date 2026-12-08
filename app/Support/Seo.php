@@ -55,6 +55,8 @@ class Seo
     private ?string $description = null;
     private array $keywords = [];
     private ?string $image = null;
+    /** Path file lokal gambar OG (untuk og:image:width/height/type), bila diketahui. */
+    private ?string $imageFile = null;
     private ?string $canonical = null;
     private string $type = 'website';
     private string $robots = 'index, follow, max-image-preview:large';
@@ -106,10 +108,51 @@ class Seo
         return $this;
     }
 
+    /** Gambar OG dari URL (absolut/relatif). URL data: diabaikan karena tidak bisa dibaca crawler. */
     public function image(?string $url): static
     {
-        if (filled($url)) {
+        if (filled($url) && ! preg_match('#^data:#i', $url)) {
             $this->image = $url;
+            $this->imageFile = null;
+        }
+
+        return $this;
+    }
+
+    /**
+     * Gambar OG dari nama/path file yang tersimpan di database (mis. "articles/abc.jpg").
+     * $dir dipakai bila database hanya menyimpan nama file tanpa folder.
+     * Bila file tidak ditemukan, gambar sebelumnya/cadangan tetap dipakai.
+     */
+    public function imageFromPath(?string $path, ?string $dir = null): static
+    {
+        $path = trim((string) $path);
+        if ($path === '' || preg_match('#^data:#i', $path)) {
+            return $this;
+        }
+        if (preg_match('#^https?://#i', $path)) {
+            return $this->image($path);
+        }
+
+        $path = ltrim(str_replace('\\', '/', $path), '/');
+        $candidates = [$path];
+        if ($dir && ! str_contains($path, '/')) {
+            $candidates[] = trim($dir, '/') . '/' . $path;
+        }
+
+        foreach ($candidates as $candidate) {
+            foreach ([
+                public_path($candidate),
+                public_path('storage/' . $candidate),
+                storage_path('app/public/' . $candidate),
+            ] as $file) {
+                if (is_file($file)) {
+                    $this->image = ImageUpload::url($candidate);
+                    $this->imageFile = $file;
+
+                    return $this;
+                }
+            }
         }
 
         return $this;
@@ -166,7 +209,8 @@ class Seo
         $this->title($article->title . ' - Artikel SIP-Kes')
             ->description($article->meta_description_text, $article->content)
             ->keywords(array_filter([$article->title, $category, 'artikel rekam medis elektronik']), $article->title . ' ' . $article->excerpt . ' ' . $article->content)
-            ->image($article->cover_url ?: self::firstImage($article->content))
+            ->image(self::firstImage($article->content))
+            ->imageFromPath($article->cover_image, 'articles')
             ->canonical(route('articles.show', $article))
             ->article($article->published_at, $article->updated_at, $article->author, $category);
 
@@ -188,9 +232,10 @@ class Seo
         $category = $news->category?->name;
 
         $this->title($news->title . ' - Berita SIP-Kes')
-            ->description($news->description, $news->content)
+            ->description($news->content, $news->description)
             ->keywords(array_filter([$news->title, $category, 'berita TeFa V-Kes']), $news->title . ' ' . $news->description . ' ' . $news->content)
-            ->image($news->image_url ?: self::firstImage($news->content))
+            ->image(self::firstImage($news->content))
+            ->imageFromPath($news->image, 'gallery')
             ->canonical(route('news.show', $news))
             ->article($news->date, $news->updated_at, $news->author, $category);
 
@@ -220,7 +265,7 @@ class Seo
             ->keywords(array_filter([$feature->name, $feature->category, 'modul ' . $feature->name]), implode(' ', [
                 $feature->name, $feature->description, $feature->functions, $feature->benefits,
             ]))
-            ->image($feature->image_url)
+            ->imageFromPath($feature->image, 'features')
             ->canonical(route('features.show', $feature));
     }
 
@@ -271,9 +316,27 @@ class Seo
         return implode(', ', array_slice(array_values($unique), 0, 15));
     }
 
+    /** URL absolut gambar OG; cadangan: gambar bawaan SIP-Kes 1200×630. */
     public function getImage(): string
     {
         return self::absolute($this->image ?: self::defaultImage());
+    }
+
+    /**
+     * Info tambahan gambar OG: type, width, height (bila file lokal terbaca).
+     * Membantu WhatsApp/Facebook menampilkan thumbnail tanpa menunggu unduhan gambar.
+     */
+    public function getImageMeta(): array
+    {
+        $file = $this->image ? ($this->imageFile ?: self::localFile($this->getImage())) : public_path(self::DEFAULT_IMAGE);
+        $info = $file && is_file($file) ? @getimagesize($file) : false;
+
+        return [
+            'type' => $info['mime'] ?? null,
+            'width' => $info[0] ?? null,
+            'height' => $info[1] ?? null,
+            'secure_url' => str_starts_with($this->getImage(), 'https://') ? $this->getImage() : null,
+        ];
     }
 
     /** Canonical: URL saat ini, hanya mempertahankan parameter yang mengubah isi (kategori, halaman). */
@@ -375,7 +438,8 @@ class Seo
         return $items->count() > $max ? $text . ', dan lainnya' : $text;
     }
 
-    private static function limit(string $text, int $limit): string
+    /** Potong teks di batas kata (dipakai juga oleh accessor meta description model). */
+    public static function limit(string $text, int $limit): string
     {
         if (mb_strlen($text) <= $limit) {
             return $text;
@@ -393,10 +457,47 @@ class Seo
 
     private static function absolute(string $url): string
     {
-        return preg_match('#^https?://#i', $url) ? $url : url($url);
+        if (str_starts_with($url, '//')) {
+            $url = request()->getScheme() . ':' . $url;
+        }
+        $url = preg_match('#^https?://#i', $url) ? $url : url($url);
+
+        // Spasi pada nama file membuat URL tidak valid bagi crawler media sosial.
+        return str_replace(' ', '%20', $url);
     }
 
+    /** Cari file lokal di balik URL gambar situs ini (public/, storage, atau route media). */
+    private static function localFile(string $url): ?string
+    {
+        $base = rtrim(url('/'), '/') . '/';
+        if (! str_starts_with($url, $base)) {
+            return null;
+        }
+        $path = rawurldecode(strtok(substr($url, strlen($base)), '?#'));
+        if (str_contains($path, '..')) {
+            return null;
+        }
+        if (str_starts_with($path, 'media/')) {
+            $file = storage_path('app/public/' . substr($path, 6));
+        } elseif (str_starts_with($path, 'storage/')) {
+            $file = is_file(public_path($path)) ? public_path($path) : storage_path('app/public/' . substr($path, 8));
+        } else {
+            $file = public_path($path);
+        }
+
+        return is_file($file) ? $file : null;
+    }
+
+    /** Gambar share bawaan (logo SIP-Kes, 1200×630). */
+    public const DEFAULT_IMAGE = 'images/og-default.jpg';
+
     private static function defaultImage(): string
+    {
+        return asset(self::DEFAULT_IMAGE);
+    }
+
+    /** Logo organisasi untuk JSON-LD: site_logo (bila berupa file), selain itu logo bawaan. */
+    private static function logoImage(): string
     {
         static $logo = null;
         if ($logo === null) {
@@ -405,7 +506,9 @@ class Seo
             } catch (\Throwable $e) {
                 $path = null;
             }
-            $logo = $path && ImageUpload::exists($path) ? ImageUpload::url($path) : asset('images/logo.png');
+            $logo = $path && ! preg_match('#^data:#i', $path) && ImageUpload::exists($path)
+                ? ImageUpload::url($path)
+                : asset('images/logo.png');
         }
 
         return $logo;
@@ -417,7 +520,7 @@ class Seo
             '@type' => 'Organization',
             'name' => 'Teaching Factory Inovasi Kesehatan (TeFa V-Kes) Politeknik Negeri Jember',
             'url' => url('/'),
-            'logo' => ['@type' => 'ImageObject', 'url' => self::absolute(self::defaultImage())],
+            'logo' => ['@type' => 'ImageObject', 'url' => self::absolute(self::logoImage())],
         ];
     }
 }

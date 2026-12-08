@@ -279,10 +279,12 @@ class Phase2FeaturesTest extends TestCase
             $this->get('/artikel/' . $article->slug)->assertOk()
                 ->assertSee($article->title)
                 ->assertSee('Kembali ke Daftar Artikel')
-                ->assertSee('<meta property="og:title" content="' . e($article->title) . '">', false)
+                ->assertSee('<meta property="og:title" content="' . e($article->title . ' - Artikel SIP-Kes') . '">', false)
                 ->assertSee('<meta name="description" content="' . e($article->meta_description_text) . '">', false);
         }
 
+        // Seo bersifat scoped per request; di test beberapa request berbagi container, jadi direset manual.
+        $this->app->forgetScopedInstances();
         $cat = ArticleCategory::where('slug', 'regulasi-akreditasi')->firstOrFail();
         $this->get('/artikel?category=' . $cat->slug)->assertOk()
             ->assertSee('Memahami Kewajiban RME')

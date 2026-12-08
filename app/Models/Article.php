@@ -105,8 +105,8 @@ class Article extends Model
 
     public function getMetaDescriptionTextAttribute(): string
     {
-        // Deskripsi SEO selalu otomatis dari ringkasan / isi artikel (tanpa input manual admin).
-        return RichText::plain($this->excerpt_text, 160);
+        // Deskripsi SEO otomatis dari Isi Artikel (bukan Ringkasan), ±160 karakter pertama.
+        return \App\Support\Seo::limit(RichText::plain($this->content), 160);
     }
 
     public function getReadingTimeAttribute(): int

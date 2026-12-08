@@ -5,6 +5,7 @@
     $seoShareTitle = $seo->getShareTitle();
     $seoDescription = $seo->getDescription();
     $seoImage = $seo->getImage();
+    $seoImageMeta = $seo->getImageMeta();
     $seoCanonical = $seo->getCanonical();
     $seoMeta = $seo->getMeta();
 @endphp
@@ -25,6 +26,16 @@
     <meta property="og:description" content="{{ $seoDescription }}">
     <meta property="og:url" content="{{ $seoCanonical }}">
     <meta property="og:image" content="{{ $seoImage }}">
+@if($seoImageMeta['secure_url'])
+    <meta property="og:image:secure_url" content="{{ $seoImageMeta['secure_url'] }}">
+@endif
+@if($seoImageMeta['type'])
+    <meta property="og:image:type" content="{{ $seoImageMeta['type'] }}">
+@endif
+@if($seoImageMeta['width'] && $seoImageMeta['height'])
+    <meta property="og:image:width" content="{{ $seoImageMeta['width'] }}">
+    <meta property="og:image:height" content="{{ $seoImageMeta['height'] }}">
+@endif
     <meta property="og:image:alt" content="{{ $seoShareTitle }}">
 @if($seo->getType() === 'article')
 @if($seoMeta['published_time'])
