@@ -423,15 +423,16 @@
                     @foreach($partners as $partner)
                     <li data-carousel-item class="shrink-0 snap-start w-[calc((100%-1rem)/2)] sm:w-[calc((100%-3rem)/3)] lg:w-[calc((100%-4.5rem)/4)] xl:w-[calc((100%-6rem)/5)]"
                         aria-roledescription="slide" aria-label="{{ $loop->iteration }} dari {{ $loop->count }}: {{ $partner->name }}">
-                        <div class="group h-full flex flex-col bg-white rounded-2xl overflow-hidden shadow-lg shadow-black/20 ring-1 ring-white/10 transition duration-300 hover:-translate-y-1 hover:ring-2 hover:ring-sky-400/70">
-                            <!-- Area logo: ukuran seragam, logo utuh tanpa distorsi -->
-                            <div class="aspect-[3/2] flex items-center justify-center p-5 sm:p-6">
+                        <!-- Card berdimensi tetap: tinggi area logo & area nama dikunci, tidak bergantung bentuk logo -->
+                        <div class="group flex flex-col bg-white rounded-2xl overflow-hidden shadow-lg shadow-black/20 ring-1 ring-white/10 transition duration-300 hover:-translate-y-1 hover:ring-2 hover:ring-sky-400/70">
+                            <!-- Area logo: tinggi tetap; logo mengisi kotak dengan object-fit: contain (rasio asli, tanpa terpotong) -->
+                            <div class="relative h-24 sm:h-28 lg:h-32 shrink-0 bg-white">
                                 <img src="{{ $partner->logo_url }}" alt="Logo {{ $partner->name }}" loading="lazy" draggable="false" data-no-preview
-                                     class="max-w-full max-h-full w-auto h-auto object-contain select-none transition duration-300 group-hover:scale-105">
+                                     class="absolute inset-0 w-full h-full p-4 sm:p-5 object-contain object-center select-none transition duration-300 group-hover:scale-105">
                             </div>
-                            <!-- Nama mitra -->
-                            <div class="flex-1 flex items-center justify-center min-h-[3.5rem] px-3 py-3 border-t border-slate-100 bg-slate-50 group-hover:bg-sky-50 transition">
-                                <p class="text-xs sm:text-sm font-bold text-slate-800 text-center leading-snug line-clamp-2" title="{{ $partner->name }}">{{ $partner->name }}</p>
+                            <!-- Area nama: tinggi tetap (muat 2 baris), teks selalu di tengah -->
+                            <div class="h-14 sm:h-16 shrink-0 flex items-center justify-center px-3 sm:px-4 border-t border-slate-100 bg-slate-50 group-hover:bg-sky-50 transition">
+                                <p class="w-full text-xs sm:text-sm font-bold text-slate-800 text-center leading-snug line-clamp-2 break-words" title="{{ $partner->name }}">{{ $partner->name }}</p>
                             </div>
                         </div>
                     </li>
