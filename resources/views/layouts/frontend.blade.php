@@ -122,9 +122,33 @@
                     <a href="{{ route('home') }}" class="px-2.5 xl:px-3.5 py-2 text-sm font-semibold whitespace-nowrap rounded-lg transition {{ request()->routeIs('home') ? 'text-primary-700 bg-primary-50' : 'text-slate-600 hover:text-primary-600 hover:bg-slate-50' }}">
                         Beranda
                     </a>
-                    <a href="{{ route('profile') }}" class="px-2.5 xl:px-3.5 py-2 text-sm font-semibold whitespace-nowrap rounded-lg transition {{ request()->routeIs('profile') ? 'text-primary-700 bg-primary-50' : 'text-slate-600 hover:text-primary-600 hover:bg-slate-50' }}">
-                        Profil
-                    </a>
+                    <!-- Dropdown Profil -->
+                    <div class="relative group">
+                        <button type="button" aria-haspopup="true" class="flex items-center gap-1.5 px-2.5 xl:px-3.5 py-2 text-sm font-semibold whitespace-nowrap rounded-lg transition {{ request()->routeIs('profile') ? 'text-primary-700 bg-primary-50' : 'text-slate-600 hover:text-primary-600 hover:bg-slate-50' }}">
+                            <span>Profil</span>
+                            <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"></i>
+                        </button>
+                        <div class="absolute left-0 mt-1 w-64 rounded-2xl bg-white shadow-xl border border-slate-100 py-2 hidden group-hover:block group-focus-within:block transition duration-200 z-50">
+                            <a href="{{ route('profile') }}" class="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold {{ request()->routeIs('profile') ? 'text-primary-700 bg-primary-50' : 'text-slate-700 hover:text-primary-600 hover:bg-slate-50' }} transition">
+                                <div class="w-7 h-7 rounded-lg bg-primary-50 text-primary-600 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-id-badge text-xs"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold">Profil TeFa & SIP-Kes</p>
+                                    <p class="text-[10px] text-slate-400 font-normal">Visi, misi & latar belakang</p>
+                                </div>
+                            </a>
+                            <a href="{{ route('home') }}#mitra" data-mitra-link class="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:text-primary-600 hover:bg-slate-50 transition">
+                                <div class="w-7 h-7 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-handshake text-xs"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold">Mitra Kami</p>
+                                    <p class="text-[10px] text-slate-400 font-normal">Institusi yang berkolaborasi</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
 
                     <!-- Dropdown Fitur & Layanan -->
                     <div class="relative group">
@@ -243,6 +267,7 @@
         <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-100 bg-white px-4 pt-3 pb-6 space-y-1 shadow-lg">
             <a href="{{ route('home') }}" class="block px-3 py-2 text-base font-medium rounded-md {{ request()->routeIs('home') ? 'text-primary-700 bg-primary-50' : 'text-slate-700 hover:bg-slate-50' }}">Beranda</a>
             <a href="{{ route('profile') }}" class="block px-3 py-2 text-base font-medium rounded-md {{ request()->routeIs('profile') ? 'text-primary-700 bg-primary-50' : 'text-slate-700 hover:bg-slate-50' }}">Profil</a>
+            <a href="{{ route('home') }}#mitra" data-mitra-link class="flex items-center gap-2 ml-3 pl-3 pr-3 py-2 text-sm font-medium rounded-md border-l-2 border-slate-100 text-slate-600 hover:bg-slate-50 hover:text-primary-600"><i class="fa-solid fa-handshake text-xs text-sky-500"></i> Mitra Kami</a>
             <a href="{{ route('features') }}" class="block px-3 py-2 text-base font-medium rounded-md {{ request()->routeIs('features', 'features.show') ? 'text-primary-700 bg-primary-50' : 'text-slate-700 hover:bg-slate-50' }}">Fitur & Modul</a>
             <a href="{{ route('advantages') }}" class="block px-3 py-2 text-base font-medium rounded-md {{ request()->routeIs('advantages') ? 'text-primary-700 bg-primary-50' : 'text-slate-700 hover:bg-slate-50' }}">Keunggulan</a>
             <a href="{{ route('pricing') }}" class="block px-3 py-2 text-base font-medium rounded-md {{ request()->routeIs('pricing') ? 'text-primary-700 bg-primary-50' : 'text-slate-700 hover:bg-slate-50' }}">Paket Harga</a>
@@ -315,6 +340,7 @@
                     <ul class="space-y-2.5 text-xs">
                         <li><a href="{{ route('home') }}" class="hover:text-white transition"><i class="fa-solid fa-chevron-right text-[9px] mr-1.5 text-primary-500"></i> Beranda</a></li>
                         <li><a href="{{ route('profile') }}" class="hover:text-white transition"><i class="fa-solid fa-chevron-right text-[9px] mr-1.5 text-primary-500"></i> Profil TeFa & SIP-Kes</a></li>
+                        <li><a href="{{ route('home') }}#mitra" data-mitra-link class="hover:text-white transition"><i class="fa-solid fa-chevron-right text-[9px] mr-1.5 text-primary-500"></i> Mitra Kami</a></li>
                         <li><a href="{{ route('features') }}" class="hover:text-white transition"><i class="fa-solid fa-chevron-right text-[9px] mr-1.5 text-primary-500"></i> Fitur & Modul SIP-Kes</a></li>
                         <li><a href="{{ route('advantages') }}" class="hover:text-white transition"><i class="fa-solid fa-chevron-right text-[9px] mr-1.5 text-primary-500"></i> Keunggulan Sistem</a></li>
                         <li><a href="{{ route('pricing') }}" class="hover:text-white transition"><i class="fa-solid fa-chevron-right text-[9px] mr-1.5 text-primary-500"></i> Pilihan Paket Harga</a></li>
@@ -381,6 +407,12 @@
                 if (!menu.classList.contains('hidden') && window.closeConsultMenu) window.closeConsultMenu();
             });
         }
+
+        // Tautan "Mitra Kami" (anchor ke Beranda): tutup menu mobile & dropdown setelah diklik
+        document.querySelectorAll('[data-mitra-link]').forEach((a) => a.addEventListener('click', () => {
+            if (menu) menu.classList.add('hidden');
+            if (document.activeElement) document.activeElement.blur();
+        }));
 
         // Dropdown "Konsultasi Sekarang"
         (function () {

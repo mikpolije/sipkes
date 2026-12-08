@@ -396,7 +396,7 @@
 
 @if($partners->isNotEmpty())
 <!-- Section: Mitra Kami (dikelola di Admin > Mitra Kami) — Horizontal Logo Carousel -->
-<section id="mitra" class="relative overflow-hidden py-16 bg-slate-900 text-white">
+<section id="mitra" class="relative overflow-hidden py-16 bg-slate-900 text-white scroll-mt-16 sm:scroll-mt-20">
     <!-- Ornamen latar halus -->
     <div class="absolute -top-28 -left-24 w-80 h-80 rounded-full bg-sky-400/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
     <div class="absolute -bottom-32 -right-20 w-96 h-96 rounded-full bg-primary-500/15 blur-3xl pointer-events-none" aria-hidden="true"></div>
@@ -546,7 +546,14 @@
 
             let resizeTimer;
             window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(build, 150); });
-            window.addEventListener('load', build); // ukur ulang setelah logo termuat
+            window.addEventListener('load', function () {
+                build(); // ukur ulang setelah logo termuat
+                // Datang dari tautan "Mitra Kami" (navbar/footer) di halaman lain: pastikan posisi tepat
+                // setelah gambar section di atasnya selesai dimuat dan tinggi halaman berubah.
+                if (location.hash === '#mitra') {
+                    document.getElementById('mitra').scrollIntoView({ behavior: 'auto', block: 'start' });
+                }
+            });
             build();
         });
     })();
