@@ -396,27 +396,48 @@
 
 @if($partners->isNotEmpty())
 <!-- Section: Mitra Kami (dikelola di Admin > Mitra Kami) -->
-<section id="mitra" class="py-16 bg-white border-t border-slate-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section id="mitra" class="relative overflow-hidden py-16 bg-gradient-to-b from-white via-primary-50/40 to-white border-t border-slate-100">
+    <!-- Ornamen latar halus (selaras dengan hero) -->
+    <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-primary-200/30 blur-3xl pointer-events-none" aria-hidden="true"></div>
+    <div class="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-sky-200/40 blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-12">
-            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-primary-100 text-primary-800 mb-3">Kolaborasi & Kepercayaan</span>
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-primary-100 text-primary-800 mb-3">
+                <i class="fa-solid fa-handshake"></i> Kolaborasi & Kepercayaan
+            </span>
             <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Mitra Kami</h2>
             <p class="text-slate-600 text-sm sm:text-base mt-2">Institusi dan fasilitas kesehatan yang telah berkolaborasi bersama TeFa V-Kes Politeknik Negeri Jember.</p>
         </div>
 
+        <!-- 2 kolom (HP) · 3 kolom (tablet) · 5 kolom (desktop); baris terakhir tetap rata tengah -->
         <ul class="flex flex-wrap justify-center gap-4 sm:gap-6">
             @foreach($partners as $partner)
-            <li class="w-[calc(50%-0.5rem)] sm:w-44 lg:w-52">
-                <div class="group h-full bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-primary-200 transition p-4 sm:p-5 flex flex-col items-center text-center">
-                    <div class="w-full h-16 sm:h-20 flex items-center justify-center mb-3">
+            <li class="w-[calc((100%-1rem)/2)] sm:w-[calc((100%-3rem)/3)] lg:w-[calc((100%-6rem)/5)]">
+                <div class="group relative h-full flex flex-col bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden transition hover:shadow-md hover:-translate-y-1 hover:border-primary-100">
+                    <!-- Aksen garis atas saat hover -->
+                    <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary-600 to-sky-400 origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300" aria-hidden="true"></span>
+
+                    <!-- Area logo: ukuran seragam, logo utuh tanpa distorsi -->
+                    <div class="aspect-[3/2] flex items-center justify-center p-5 sm:p-6">
                         <img src="{{ $partner->logo_url }}" alt="Logo {{ $partner->name }}" loading="lazy" data-no-preview
-                             class="max-w-full max-h-full w-auto h-auto object-contain grayscale-[30%] group-hover:grayscale-0 transition">
+                             class="max-w-full max-h-full w-auto h-auto object-contain transition duration-300 group-hover:scale-105">
                     </div>
-                    <p class="text-xs sm:text-sm font-semibold text-slate-700 leading-snug">{{ $partner->name }}</p>
+
+                    <!-- Nama mitra -->
+                    <div class="flex-1 flex items-center justify-center min-h-[3.5rem] px-3 py-3 border-t border-slate-100 bg-slate-50/60 group-hover:bg-primary-50/60 transition">
+                        <p class="text-xs sm:text-sm font-bold text-slate-800 text-center leading-snug line-clamp-2" title="{{ $partner->name }}">{{ $partner->name }}</p>
+                    </div>
                 </div>
             </li>
             @endforeach
         </ul>
+
+        <div class="text-center mt-10">
+            <a href="{{ route('contact') }}" class="tap-target inline-flex items-center gap-2 text-sm font-bold text-primary-700 hover:text-primary-800 transition">
+                Tertarik Berkolaborasi dengan TeFa V-Kes? <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
     </div>
 </section>
 @endif
