@@ -88,6 +88,9 @@
 
         .rich-content-light strong, .rich-content-light b, .rich-content-light h2, .rich-content-light h3, .rich-content-light h4 { color: inherit; }
     </style>
+
+    <!-- Animasi & transisi (scroll reveal, hover, perpindahan halaman) -->
+    @include('partials.motion-style')
 </head>
 <body class="bg-white text-slate-800 antialiased flex flex-col min-h-screen">
 
@@ -286,6 +289,7 @@
     <main class="flex-grow">
         @yield('content')
     </main>
+    @include('partials.motion-script')
 
     <!-- Call to Action Banner (Global) -->
     <section class="bg-gradient-to-r from-primary-800 to-sky-600 text-white py-16 px-4">
