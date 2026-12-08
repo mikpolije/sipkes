@@ -34,6 +34,7 @@ class SeoController extends Controller
             ['loc' => route('profile'), 'lastmod' => $last(Profile::class), 'changefreq' => 'monthly', 'priority' => '0.8'],
             ['loc' => route('features'), 'lastmod' => $features->max('updated_at'), 'changefreq' => 'monthly', 'priority' => '0.9'],
             ['loc' => route('advantages'), 'lastmod' => $last(Advantage::class), 'changefreq' => 'monthly', 'priority' => '0.7'],
+            ['loc' => route('partners'), 'lastmod' => $last(\App\Models\Partner::class), 'changefreq' => 'monthly', 'priority' => '0.6'],
             ['loc' => route('pricing'), 'lastmod' => $last(PricingPlan::class), 'changefreq' => 'monthly', 'priority' => '0.8'],
             ['loc' => route('support.services'), 'lastmod' => $last(SupportService::class), 'changefreq' => 'monthly', 'priority' => '0.7'],
             ['loc' => route('news'), 'lastmod' => $latestNews, 'changefreq' => 'daily', 'priority' => '0.8'],

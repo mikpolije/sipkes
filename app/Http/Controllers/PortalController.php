@@ -128,6 +128,20 @@ class PortalController extends Controller
     }
 
     // Halaman Keunggulan
+    // Halaman seluruh Mitra Kami
+    public function partners()
+    {
+        $partners = Partner::orderBy('order')->orderBy('name')->get();
+
+        Seo::page()
+            ->title('Mitra Kami - SIP-Kes TeFa V-Kes Polije')
+            ->description($partners->isNotEmpty() ? 'Daftar mitra yang berkolaborasi bersama TeFa V-Kes Politeknik Negeri Jember: ' . Seo::listText($partners->pluck('name')) . '.' : 'Daftar mitra yang berkolaborasi bersama TeFa V-Kes Politeknik Negeri Jember.')
+            ->keywords(array_merge(['mitra SIP-Kes', 'mitra TeFa V-Kes'], $partners->pluck('name')->take(5)->all()), '')
+            ->image($partners->first(fn ($p) => $p->logo_url)?->logo_url);
+
+        return view('frontend.partners', compact('partners'));
+    }
+
     public function advantages()
     {
         $advantages = Advantage::orderBy('order')->get();

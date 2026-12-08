@@ -423,16 +423,16 @@
                     @foreach($partners as $partner)
                     <li data-carousel-item class="shrink-0 snap-start w-[calc((100%-1rem)/2)] sm:w-[calc((100%-3rem)/3)] lg:w-[calc((100%-4.5rem)/4)] xl:w-[calc((100%-6rem)/5)]"
                         aria-roledescription="slide" aria-label="{{ $loop->iteration }} dari {{ $loop->count }}: {{ $partner->name }}">
-                        <!-- Card berdimensi tetap: tinggi area logo & area nama dikunci, tidak bergantung bentuk logo -->
-                        <div class="group flex flex-col bg-white rounded-2xl overflow-hidden shadow-lg shadow-black/20 ring-1 ring-white/10 transition duration-300 hover:-translate-y-1 hover:ring-2 hover:ring-sky-400/70">
+                        <!-- Card seragam: area logo tinggi tetap; semua card di baris carousel setinggi card tertinggi -->
+                        <div class="group h-full flex flex-col bg-white rounded-2xl overflow-hidden shadow-lg shadow-black/20 ring-1 ring-white/10 transition duration-300 hover:-translate-y-1 hover:ring-2 hover:ring-sky-400/70">
                             <!-- Area logo: tinggi tetap; logo mengisi kotak dengan object-fit: contain (rasio asli, tanpa terpotong) -->
                             <div class="relative h-24 sm:h-28 lg:h-32 shrink-0 bg-white">
                                 <img src="{{ $partner->logo_url }}" alt="Logo {{ $partner->name }}" loading="lazy" draggable="false" data-no-preview
                                      class="absolute inset-0 w-full h-full p-4 sm:p-5 object-contain object-center select-none transition duration-300 group-hover:scale-105">
                             </div>
-                            <!-- Area nama: tinggi tetap (muat 2 baris), teks selalu di tengah -->
-                            <div class="h-14 sm:h-16 shrink-0 flex items-center justify-center px-3 sm:px-4 border-t border-slate-100 bg-slate-50 group-hover:bg-sky-50 transition">
-                                <p class="w-full text-xs sm:text-sm font-bold text-slate-800 text-center leading-snug line-clamp-2 break-words" title="{{ $partner->name }}">{{ $partner->name }}</p>
+                            <!-- Area nama: tinggi menyesuaikan agar nama panjang tampil utuh, teks selalu di tengah -->
+                            <div class="flex-1 flex items-center justify-center min-h-[3.5rem] sm:min-h-[4rem] px-3 sm:px-4 py-3 border-t border-slate-100 bg-slate-50 group-hover:bg-sky-50 transition">
+                                <p class="w-full text-xs sm:text-sm font-bold text-slate-800 text-center leading-snug break-words hyphens-auto" lang="id">{{ $partner->name }}</p>
                             </div>
                         </div>
                     </li>
@@ -461,8 +461,8 @@
         </div>
 
         <div class="text-center mt-8">
-            <a href="{{ route('contact') }}" class="tap-target inline-flex items-center gap-2 text-sm font-bold text-sky-300 hover:text-sky-200 transition">
-                Tertarik Berkolaborasi dengan TeFa V-Kes? <i class="fa-solid fa-arrow-right"></i>
+            <a href="{{ route('partners') }}" class="tap-target inline-flex items-center gap-2 text-sm font-bold text-sky-300 hover:text-sky-200 transition">
+                Lihat Seluruh Mitra <i class="fa-solid fa-arrow-right"></i>
             </a>
         </div>
     </div>

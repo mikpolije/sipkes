@@ -29,6 +29,7 @@ Route::get('/profil', [PortalController::class, 'profile'])->name('profile');
 Route::get('/fitur', [PortalController::class, 'features'])->name('features');
 Route::get('/fitur/{feature:slug}', [PortalController::class, 'featureShow'])->name('features.show');
 Route::get('/keunggulan', [PortalController::class, 'advantages'])->name('advantages');
+Route::get('/mitra', [PortalController::class, 'partners'])->name('partners');
 Route::get('/harga', [PortalController::class, 'pricing'])->name('pricing');
 Route::get('/layanan-pendukung', [PortalController::class, 'supportServices'])->name('support.services');
 Route::get('/layanan-pendukung/{supportService}', [PortalController::class, 'supportServiceShow'])
