@@ -261,3 +261,5 @@ Navbar "Artikel" atau bagian Artikel Terbaru di beranda → `/artikel` → filte
 | 5 | Modul Artikel: migrasi, model, controller admin & portal, view, menu, seeder, meta SEO | 1, 3, 4 |
 | 6 | Beranda: Hero image, gambar Pengenalan, bagian Artikel Terbaru (H-01–H-05) | 2, 5 |
 | 7 | Test otomatis + uji manual responsif + perbarui `PRD-SIP-KES.md` §4 & §7 (tabel route/model) | semua |
+
+end
