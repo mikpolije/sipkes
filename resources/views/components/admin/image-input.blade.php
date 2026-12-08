@@ -12,6 +12,7 @@
     'ratio' => 'aspect-[16/9]',
     'required' => false,
     'stacked' => false, // true untuk kolom sempit (pratinjau di atas input)
+    'fit' => 'object-cover', // 'object-contain' untuk logo agar tidak terpotong
 ])
 @php
     $id = 'img-' . preg_replace('/[^a-z0-9]+/i', '-', $name) . '-' . substr(md5($name . uniqid('', true)), 0, 6);
@@ -24,7 +25,7 @@
 
     <div class="flex flex-col {{ $stacked ? '' : 'sm:flex-row sm:items-start' }} gap-4">
         <div data-preview-box class="{{ $boxWidth }} {{ $ratio }} rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100 shrink-0 relative {{ $hasCurrent ? '' : 'hidden' }}">
-            <img data-preview src="{{ $url }}" data-original="{{ $url }}" alt="Pratinjau {{ strtolower($label) }}" class="w-full h-full object-cover">
+            <img data-preview src="{{ $url }}" data-original="{{ $url }}" alt="Pratinjau {{ strtolower($label) }}" class="w-full h-full {{ $fit }}">
             <span data-preview-label class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-black/60 text-white">{{ $hasCurrent ? 'Gambar saat ini' : 'Pratinjau baru' }}</span>
         </div>
 

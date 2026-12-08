@@ -9,6 +9,7 @@ use App\Models\Feature;
 use App\Models\Advantage;
 use App\Models\PricingPlan;
 use App\Models\SupportService;
+use App\Models\Partner;
 use App\Models\Gallery;
 use App\Models\GalleryCategory;
 use App\Models\ContactInfo;
@@ -34,6 +35,8 @@ class PortalController extends Controller
         $facilities = TargetFacility::orderBy('order')->get();
         $pricingPlans = PricingPlan::where('is_active', true)->orderBy('order')->get();
         $supportServices = SupportService::where('is_active', true)->orderBy('order')->get();
+        // Mitra Kami: hanya yang logonya tersedia agar tidak tampil gambar rusak
+        $partners = Partner::orderBy('order')->orderBy('name')->get()->filter(fn ($p) => $p->logo_url !== '')->values();
         $galleries = Gallery::with('category')->orderByDesc('date')->orderBy('order')->take(4)->get();
         $contact = ContactInfo::first();
 
@@ -56,7 +59,7 @@ class PortalController extends Controller
         return view('frontend.home', compact(
             'banner', 'profile', 'advantages', 'featuredFeatures', 'allFeatures',
             'facilities', 'pricingPlans', 'supportServices', 'galleries', 'contact',
-            'latestArticles', 'introImage'
+            'latestArticles', 'introImage', 'partners'
         ));
     }
 

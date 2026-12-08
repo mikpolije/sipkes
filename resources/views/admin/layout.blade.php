@@ -136,6 +136,10 @@
                     <i class="fa-solid fa-handshake-angle w-4 text-center"></i> Layanan Pendukung
                 </a>
 
+                <a href="{{ route('admin.partners.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.partners.*') ? 'bg-primary-600 text-white' : 'hover:bg-slate-800 hover:text-white' }}">
+                    <i class="fa-solid fa-handshake-simple w-4 text-center"></i> Mitra Kami
+                </a>
+
                 <a href="{{ route('admin.galleries.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.galleries.*') ? 'bg-primary-600 text-white' : 'hover:bg-slate-800 hover:text-white' }}">
                     <i class="fa-solid fa-newspaper w-4 text-center"></i> Berita
                 </a>

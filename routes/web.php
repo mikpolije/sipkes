@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\EditorUploadController;
 use App\Http\Controllers\Admin\AccountController;
+use App\Http\Controllers\Admin\PartnerController;
 
 /*
 |--------------------------------------------------------------------------
@@ -86,6 +87,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // CRUD Layanan Pendukung
         Route::resource('support-services', SupportServiceController::class)->except(['show']);
+
+        // CRUD Mitra Kami (tampil di beranda)
+        Route::resource('partners', PartnerController::class)->except(['show']);
 
         // CRUD Berita & Kategori Berita (tabel galleries)
         Route::resource('galleries', GalleryController::class)->except(['show']);
