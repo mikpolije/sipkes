@@ -147,16 +147,22 @@
                 <a href="{{ route('admin.contact.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.contact.*') ? 'bg-primary-600 text-white' : 'hover:bg-slate-800 hover:text-white' }}">
                     <i class="fa-solid fa-envelope-open-text w-4 text-center"></i> Kontak & Pesan Masuk
                 </a>
+
+                <div class="pt-3 px-3 py-2 text-[10px] uppercase font-bold text-slate-500 tracking-wider">Akun</div>
+
+                <a href="{{ route('admin.account.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.account.*') ? 'bg-primary-600 text-white' : 'hover:bg-slate-800 hover:text-white' }}">
+                    <i class="fa-solid fa-user-gear w-4 text-center"></i> Pengaturan Akun
+                </a>
             </nav>
         </div>
 
         <!-- Sidebar Footer -->
         <div class="p-4 border-t border-slate-800">
             <div class="flex items-center justify-between">
-                <div>
-                    <p class="text-xs font-bold text-white">{{ Auth::guard('admin')->user()->name ?? 'Administrator' }}</p>
-                    <p class="text-[11px] text-slate-400">admin@sipkes.id</p>
-                </div>
+                <a href="{{ route('admin.account.index') }}" class="min-w-0 hover:opacity-80 transition" title="Pengaturan Akun">
+                    <p class="text-xs font-bold text-white truncate">{{ Auth::guard('admin')->user()->name ?? 'Administrator' }}</p>
+                    <p class="text-[11px] text-slate-400 truncate">{{ Auth::guard('admin')->user()->email ?? '' }}</p>
+                </a>
                 <form action="{{ route('admin.logout') }}" method="POST">
                     @csrf
                     <button type="submit" title="Logout" class="p-2 text-slate-400 hover:text-red-400 hover:bg-slate-800 rounded-lg transition">

@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\SupportServiceController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\EditorUploadController;
+use App\Http\Controllers\Admin\AccountController;
 
 /*
 |--------------------------------------------------------------------------
@@ -100,5 +101,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Upload gambar dari dalam WYSIWYG editor
         Route::post('/editor/upload', [EditorUploadController::class, 'store'])->name('editor.upload');
+
+        // Pengaturan Akun Admin (username & password akun sendiri)
+        Route::get('/account', [AccountController::class, 'index'])->name('account.index');
+        Route::put('/account/username', [AccountController::class, 'updateUsername'])->name('account.username');
+        Route::put('/account/password', [AccountController::class, 'updatePassword'])->name('account.password');
     });
 });

@@ -65,7 +65,7 @@
                     <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                         <i class="fa-solid fa-envelope text-xs"></i>
                     </span>
-                    <input type="email" name="email" value="{{ old('email', 'admin@sipkes.id') }}" required autofocus class="w-full text-xs sm:text-sm pl-9 pr-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-500" placeholder="admin@sipkes.id">
+                    <input type="email" name="email" value="{{ old('email') }}" required autofocus class="w-full text-xs sm:text-sm pl-9 pr-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-500" placeholder="admin@sipkes.id">
                 </div>
             </div>
 
@@ -84,7 +84,7 @@
                     <input type="checkbox" name="remember" class="rounded border-slate-300 text-primary-600 focus:ring-primary-500">
                     <span>Ingat saya</span>
                 </label>
-                <span class="text-slate-400 text-[11px]">Default: admin@sipkes.id / admin123</span>
+                <span class="text-slate-400 text-[11px]"></span>
             </div>
 
             <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-bold text-sm shadow-md shadow-primary-600/30 transition flex items-center justify-center gap-2">
