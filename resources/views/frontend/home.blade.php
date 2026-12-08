@@ -395,51 +395,163 @@
 </section>
 
 @if($partners->isNotEmpty())
-<!-- Section: Mitra Kami (dikelola di Admin > Mitra Kami) -->
-<section id="mitra" class="relative overflow-hidden py-16 bg-gradient-to-b from-white via-primary-50/40 to-white border-t border-slate-100">
-    <!-- Ornamen latar halus (selaras dengan hero) -->
-    <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-primary-200/30 blur-3xl pointer-events-none" aria-hidden="true"></div>
-    <div class="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-sky-200/40 blur-3xl pointer-events-none" aria-hidden="true"></div>
+<!-- Section: Mitra Kami (dikelola di Admin > Mitra Kami) — Horizontal Logo Carousel -->
+<section id="mitra" class="relative overflow-hidden py-16 bg-slate-900 text-white">
+    <!-- Ornamen latar halus -->
+    <div class="absolute -top-28 -left-24 w-80 h-80 rounded-full bg-sky-400/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
+    <div class="absolute -bottom-32 -right-20 w-96 h-96 rounded-full bg-primary-500/15 blur-3xl pointer-events-none" aria-hidden="true"></div>
 
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-12">
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-primary-100 text-primary-800 mb-3">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-sky-300 mb-3">
                 <i class="fa-solid fa-handshake"></i> Kolaborasi & Kepercayaan
             </span>
-            <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Mitra Kami</h2>
-            <p class="text-slate-600 text-sm sm:text-base mt-2">Institusi dan fasilitas kesehatan yang telah berkolaborasi bersama TeFa V-Kes Politeknik Negeri Jember.</p>
+            <h2 class="text-3xl font-extrabold text-white tracking-tight">Mitra Kami</h2>
+            <p class="text-slate-400 text-sm sm:text-base mt-2">Institusi dan fasilitas kesehatan yang telah berkolaborasi bersama TeFa V-Kes Politeknik Negeri Jember.</p>
         </div>
 
-        <!-- 2 kolom (HP) · 3 kolom (tablet) · 5 kolom (desktop); baris terakhir tetap rata tengah -->
-        <ul class="flex flex-wrap justify-center gap-4 sm:gap-6">
-            @foreach($partners as $partner)
-            <li class="w-[calc((100%-1rem)/2)] sm:w-[calc((100%-3rem)/3)] lg:w-[calc((100%-6rem)/5)]">
-                <div class="group relative h-full flex flex-col bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden transition hover:shadow-md hover:-translate-y-1 hover:border-primary-100">
-                    <!-- Aksen garis atas saat hover -->
-                    <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary-600 to-sky-400 origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300" aria-hidden="true"></span>
+        <div data-partner-carousel role="region" aria-roledescription="carousel" aria-label="Daftar mitra TeFa V-Kes">
+            <div class="flex items-center gap-3 lg:gap-5">
+                <!-- Panah kiri (tablet & desktop) -->
+                <button type="button" data-carousel-prev aria-label="Geser ke mitra sebelumnya"
+                        class="hidden md:flex shrink-0 w-11 h-11 rounded-full items-center justify-center bg-white/10 border border-slate-700 text-white hover:bg-sky-500 hover:border-sky-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 transition disabled:opacity-30 disabled:pointer-events-none">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
 
-                    <!-- Area logo: ukuran seragam, logo utuh tanpa distorsi -->
-                    <div class="aspect-[3/2] flex items-center justify-center p-5 sm:p-6">
-                        <img src="{{ $partner->logo_url }}" alt="Logo {{ $partner->name }}" loading="lazy" data-no-preview
-                             class="max-w-full max-h-full w-auto h-auto object-contain transition duration-300 group-hover:scale-105">
-                    </div>
+                <!-- Track: scroll-snap native → swipe jari di HP, geser halus via tombol -->
+                <ul data-carousel-track class="partner-track flex-1 min-w-0 flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory py-3 px-1 scroll-px-1">
+                    @foreach($partners as $partner)
+                    <li data-carousel-item class="shrink-0 snap-start w-[calc((100%-1rem)/2)] sm:w-[calc((100%-3rem)/3)] lg:w-[calc((100%-4.5rem)/4)] xl:w-[calc((100%-6rem)/5)]"
+                        aria-roledescription="slide" aria-label="{{ $loop->iteration }} dari {{ $loop->count }}: {{ $partner->name }}">
+                        <div class="group h-full flex flex-col bg-white rounded-2xl overflow-hidden shadow-lg shadow-black/20 ring-1 ring-white/10 transition duration-300 hover:-translate-y-1 hover:ring-2 hover:ring-sky-400/70">
+                            <!-- Area logo: ukuran seragam, logo utuh tanpa distorsi -->
+                            <div class="aspect-[3/2] flex items-center justify-center p-5 sm:p-6">
+                                <img src="{{ $partner->logo_url }}" alt="Logo {{ $partner->name }}" loading="lazy" draggable="false" data-no-preview
+                                     class="max-w-full max-h-full w-auto h-auto object-contain select-none transition duration-300 group-hover:scale-105">
+                            </div>
+                            <!-- Nama mitra -->
+                            <div class="flex-1 flex items-center justify-center min-h-[3.5rem] px-3 py-3 border-t border-slate-100 bg-slate-50 group-hover:bg-sky-50 transition">
+                                <p class="text-xs sm:text-sm font-bold text-slate-800 text-center leading-snug line-clamp-2" title="{{ $partner->name }}">{{ $partner->name }}</p>
+                            </div>
+                        </div>
+                    </li>
+                    @endforeach
+                </ul>
 
-                    <!-- Nama mitra -->
-                    <div class="flex-1 flex items-center justify-center min-h-[3.5rem] px-3 py-3 border-t border-slate-100 bg-slate-50/60 group-hover:bg-primary-50/60 transition">
-                        <p class="text-xs sm:text-sm font-bold text-slate-800 text-center leading-snug line-clamp-2" title="{{ $partner->name }}">{{ $partner->name }}</p>
-                    </div>
-                </div>
-            </li>
-            @endforeach
-        </ul>
+                <!-- Panah kanan (tablet & desktop) -->
+                <button type="button" data-carousel-next aria-label="Geser ke mitra berikutnya"
+                        class="hidden md:flex shrink-0 w-11 h-11 rounded-full items-center justify-center bg-white/10 border border-slate-700 text-white hover:bg-sky-500 hover:border-sky-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 transition disabled:opacity-30 disabled:pointer-events-none">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
 
-        <div class="text-center mt-10">
-            <a href="{{ route('contact') }}" class="tap-target inline-flex items-center gap-2 text-sm font-bold text-primary-700 hover:text-primary-800 transition">
+            <!-- Kontrol bawah: panah (HP) + pagination dots -->
+            <div data-carousel-controls class="mt-8 flex items-center justify-center gap-4">
+                <button type="button" data-carousel-prev aria-label="Geser ke mitra sebelumnya"
+                        class="md:hidden w-10 h-10 rounded-full flex items-center justify-center bg-white/10 border border-slate-700 text-white active:bg-sky-500 transition disabled:opacity-30 disabled:pointer-events-none">
+                    <i class="fa-solid fa-chevron-left text-sm"></i>
+                </button>
+                <div data-carousel-dots class="flex items-center gap-2" role="group" aria-label="Pilih halaman mitra"></div>
+                <button type="button" data-carousel-next aria-label="Geser ke mitra berikutnya"
+                        class="md:hidden w-10 h-10 rounded-full flex items-center justify-center bg-white/10 border border-slate-700 text-white active:bg-sky-500 transition disabled:opacity-30 disabled:pointer-events-none">
+                    <i class="fa-solid fa-chevron-right text-sm"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="text-center mt-8">
+            <a href="{{ route('contact') }}" class="tap-target inline-flex items-center gap-2 text-sm font-bold text-sky-300 hover:text-sky-200 transition">
                 Tertarik Berkolaborasi dengan TeFa V-Kes? <i class="fa-solid fa-arrow-right"></i>
             </a>
         </div>
     </div>
 </section>
+
+@push('scripts')
+<style>
+    .partner-track { scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior-x: contain; }
+    .partner-track::-webkit-scrollbar { display: none; }
+</style>
+<script>
+    // Carousel Mitra Kami: panah, pagination dots, swipe (native scroll-snap), keyboard
+    (function () {
+        document.querySelectorAll('[data-partner-carousel]').forEach(function (root) {
+            const track = root.querySelector('[data-carousel-track]');
+            const items = Array.from(track.querySelectorAll('[data-carousel-item]'));
+            const prevBtns = root.querySelectorAll('[data-carousel-prev]');
+            const nextBtns = root.querySelectorAll('[data-carousel-next]');
+            const dotsWrap = root.querySelector('[data-carousel-dots]');
+            const controls = root.querySelector('[data-carousel-controls]');
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let perView = 1, pageCount = 1, current = -1, ticking = false;
+
+            const step = function () {
+                if (items.length < 2) return items[0] ? items[0].offsetWidth : track.clientWidth;
+                return items[1].offsetLeft - items[0].offsetLeft; // lebar card + jarak
+            };
+            const maxScroll = function () { return Math.max(0, track.scrollWidth - track.clientWidth); };
+
+            const scrollToPage = function (page) {
+                page = Math.max(0, Math.min(pageCount - 1, page));
+                const left = Math.min(page * perView * step(), maxScroll());
+                track.scrollTo({ left: left, behavior: reduceMotion ? 'auto' : 'smooth' });
+            };
+
+            const update = function () {
+                const max = maxScroll();
+                const x = track.scrollLeft;
+                const page = x >= max - 2 ? pageCount - 1 : Math.round(x / (perView * step()));
+                prevBtns.forEach(function (b) { b.disabled = x <= 2; });
+                nextBtns.forEach(function (b) { b.disabled = x >= max - 2; });
+                if (page === current) return;
+                current = page;
+                dotsWrap.querySelectorAll('button').forEach(function (d, i) {
+                    const active = i === page;
+                    d.className = 'h-2 rounded-full transition-all duration-300 ' + (active ? 'w-7 bg-sky-400' : 'w-2 bg-slate-600 hover:bg-slate-500');
+                    d.setAttribute('aria-current', active ? 'true' : 'false');
+                });
+            };
+
+            const build = function () {
+                perView = Math.max(1, Math.round((track.clientWidth + 1) / step()));
+                pageCount = maxScroll() > 2 ? Math.ceil(items.length / perView) : 1;
+                const fits = pageCount <= 1;
+                controls.classList.toggle('hidden', fits);
+                root.querySelectorAll('.md\\:flex[data-carousel-prev], .md\\:flex[data-carousel-next]').forEach(function (b) { b.classList.toggle('md:invisible', fits); });
+                track.classList.toggle('justify-center', fits); // aman: tidak ada overflow saat semua muat
+                dotsWrap.innerHTML = '';
+                for (let i = 0; i < pageCount; i++) {
+                    const dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.setAttribute('aria-label', 'Halaman mitra ' + (i + 1) + ' dari ' + pageCount);
+                    dot.addEventListener('click', function () { scrollToPage(i); });
+                    dotsWrap.appendChild(dot);
+                }
+                current = -1;
+                update();
+            };
+
+            prevBtns.forEach(function (b) { b.addEventListener('click', function () { scrollToPage(current - 1); }); });
+            nextBtns.forEach(function (b) { b.addEventListener('click', function () { scrollToPage(current + 1); }); });
+            track.addEventListener('scroll', function () {
+                if (ticking) return;
+                ticking = true;
+                requestAnimationFrame(function () { update(); ticking = false; });
+            }, { passive: true });
+            track.setAttribute('tabindex', '0');
+            track.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowRight') { e.preventDefault(); scrollToPage(current + 1); }
+                if (e.key === 'ArrowLeft') { e.preventDefault(); scrollToPage(current - 1); }
+            });
+
+            let resizeTimer;
+            window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(build, 150); });
+            window.addEventListener('load', build); // ukur ulang setelah logo termuat
+            build();
+        });
+    })();
+</script>
+@endpush
 @endif
 
 <!-- Section: Layanan Pendukung (Pendampingan Klaim BPJS & Akreditasi) -->
