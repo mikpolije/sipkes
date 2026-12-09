@@ -86,6 +86,16 @@
         .consult-menu.is-open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1); transition: opacity .18s ease, transform .18s ease, visibility 0s; }
         @media (prefers-reduced-motion: reduce) { .consult-menu, .consult-menu.is-open { transition: none; } }
 
+        /* Dropdown navbar desktop (Profil, Fitur & Layanan): interaksi saja, tampilan tidak berubah */
+        /* Jembatan tak terlihat menutup celah antara tombol dan panel agar hover tidak terputus */
+        header nav .group > .absolute::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+        /* Buka lewat klik / keyboard */
+        header nav .group.is-open > .absolute { display: block; }
+        header nav .group.is-open > button i.fa-chevron-down { transform: rotate(180deg); }
+        /* Ditutup lewat klik saat kursor masih di atasnya: abaikan hover sampai kursor keluar */
+        header nav .group.is-closed > .absolute { display: none !important; }
+        header nav .group.is-closed > button i.fa-chevron-down { transform: none !important; }
+
         .rich-content-light strong, .rich-content-light b, .rich-content-light h2, .rich-content-light h3, .rich-content-light h4 { color: inherit; }
     </style>
 
@@ -417,6 +427,53 @@
             if (menu) menu.classList.add('hidden');
             if (document.activeElement) document.activeElement.blur();
         }));
+
+        // Dropdown navbar desktop (Profil, Fitur & Layanan): buka/tutup dengan klik pada teks maupun panah,
+        // tetap terbuka dengan hover, dapat dipakai dengan keyboard, tertutup saat klik di luar / Escape.
+        (function () {
+            const groups = Array.from(document.querySelectorAll('header nav .group')).filter((g) => g.querySelector(':scope > button') && g.querySelector(':scope > .absolute'));
+            const setOpen = (g, open) => {
+                g.classList.toggle('is-open', open);
+                g.querySelector(':scope > button').setAttribute('aria-expanded', open ? 'true' : 'false');
+            };
+            groups.forEach((g) => {
+                const btn = g.querySelector(':scope > button');
+                btn.setAttribute('aria-haspopup', 'true');
+                btn.setAttribute('aria-expanded', 'false');
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    groups.forEach((o) => { if (o !== g) { setOpen(o, false); o.classList.remove('is-closed'); } });
+                    if (g.classList.contains('is-open')) {
+                        // Sudah terbuka lewat klik → tutup (hover diabaikan sampai kursor keluar)
+                        btn.blur();
+                        setOpen(g, false);
+                        g.classList.add('is-closed');
+                    } else {
+                        // Tertutup atau baru tampil karena hover → kunci terbuka
+                        g.classList.remove('is-closed');
+                        setOpen(g, true);
+                    }
+                });
+                g.addEventListener('mouseleave', () => g.classList.remove('is-closed'));
+                g.addEventListener('focusout', (e) => {
+                    if (g.contains(e.relatedTarget)) return;
+                    setOpen(g, false);
+                    if (e.relatedTarget) g.classList.remove('is-closed'); // fokus pindah ke elemen lain (Tab)
+                });
+                g.querySelectorAll(':scope > .absolute a').forEach((a) => a.addEventListener('click', () => setOpen(g, false)));
+            });
+            document.addEventListener('click', (e) => groups.forEach((g) => { if (!g.contains(e.target)) setOpen(g, false); }));
+            document.addEventListener('keydown', (e) => {
+                if (e.key !== 'Escape') return;
+                groups.forEach((g) => {
+                    if (!g.classList.contains('is-open') && !g.matches(':hover, :focus-within')) return;
+                    setOpen(g, false);
+                    g.classList.add('is-closed');
+                    g.querySelector(':scope > button').focus();
+                });
+            });
+        })();
 
         // Dropdown "Konsultasi Sekarang"
         (function () {
