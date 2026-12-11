@@ -48,6 +48,8 @@
         .sidebar-scroll::-webkit-scrollbar { width: 6px; }
         .sidebar-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
         .sidebar-scroll::-webkit-scrollbar-track { background: transparent; }
+        /* Tinggi sidebar = tinggi layar yang benar-benar terlihat (HP: tidak tertutup address bar/toolbar browser) */
+        @supports (height: 100dvh) { #admin-sidebar { bottom: auto; height: 100dvh; } }
 
         /* Sidebar off-canvas: sembunyikan dari fokus keyboard saat tertutup */
         @media (max-width: 1023px) {
@@ -110,7 +112,7 @@
             </div>
 
             <!-- Navigation Links -->
-            <nav class="sidebar-scroll flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 space-y-1 text-xs font-semibold">
+            <nav class="sidebar-scroll flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 pb-8 scroll-pb-8 space-y-1 text-xs font-semibold">
                 <div class="px-3 py-2 text-[10px] uppercase font-bold text-slate-500 tracking-wider">Statistik & Utama</div>
                 
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.dashboard') ? 'bg-primary-600 text-white' : 'hover:bg-slate-800 hover:text-white' }}">
