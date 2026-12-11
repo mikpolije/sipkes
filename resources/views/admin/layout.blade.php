@@ -43,6 +43,12 @@
         main p, main h3, main h4, main label, main li { overflow-wrap: anywhere; }
         img, video, iframe { max-width: 100%; }
 
+        /* Scrollbar daftar menu sidebar: tipis & senada (hanya muncul bila menu tidak muat) */
+        .sidebar-scroll { scrollbar-width: thin; scrollbar-color: #334155 transparent; }
+        .sidebar-scroll::-webkit-scrollbar { width: 6px; }
+        .sidebar-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        .sidebar-scroll::-webkit-scrollbar-track { background: transparent; }
+
         /* Sidebar off-canvas: sembunyikan dari fokus keyboard saat tertutup */
         @media (max-width: 1023px) {
             #admin-sidebar { transition: transform .3s ease-out, visibility 0s linear .3s; }
@@ -80,10 +86,11 @@
     <!-- Backdrop sidebar (mobile/tablet) -->
     <div id="admin-sidebar-backdrop" class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm hidden lg:hidden" aria-hidden="true"></div>
 
-    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] -translate-x-full transition-transform duration-300 ease-out overflow-y-auto overscroll-contain lg:static lg:z-auto lg:w-64 lg:max-w-none lg:translate-x-0 lg:overflow-visible bg-slate-900 text-slate-300 flex-shrink-0 flex flex-col justify-between border-r border-slate-800">
-        <div>
+    <!-- Sidebar fixed: tidak ikut tergulir; hanya daftar menu yang bisa digulir bila tidak muat, akun admin selalu terlihat -->
+    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] -translate-x-full transition-transform duration-300 ease-out overflow-hidden lg:z-40 lg:w-64 lg:max-w-none lg:translate-x-0 bg-slate-900 text-slate-300 flex-shrink-0 flex flex-col justify-between border-r border-slate-800">
+        <div class="flex-1 min-h-0 flex flex-col">
             <!-- Sidebar Header -->
-            <div class="h-16 lg:h-20 flex items-center px-6 border-b border-slate-800 gap-3">
+            <div class="h-16 lg:h-20 shrink-0 flex items-center px-6 border-b border-slate-800 gap-3">
                 <button type="button" id="admin-sidebar-close" class="lg:hidden order-last ml-auto w-10 h-10 -mr-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 flex items-center justify-center" aria-label="Tutup menu">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
@@ -103,7 +110,7 @@
             </div>
 
             <!-- Navigation Links -->
-            <nav class="p-4 space-y-1 text-xs font-semibold">
+            <nav class="sidebar-scroll flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 space-y-1 text-xs font-semibold">
                 <div class="px-3 py-2 text-[10px] uppercase font-bold text-slate-500 tracking-wider">Statistik & Utama</div>
                 
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.dashboard') ? 'bg-primary-600 text-white' : 'hover:bg-slate-800 hover:text-white' }}">
@@ -161,7 +168,7 @@
         </div>
 
         <!-- Sidebar Footer -->
-        <div class="p-4 border-t border-slate-800">
+        <div class="shrink-0 p-4 border-t border-slate-800">
             <div class="flex items-center justify-between">
                 <a href="{{ route('admin.account.index') }}" class="min-w-0 hover:opacity-80 transition" title="Pengaturan Akun">
                     <p class="text-xs font-bold text-white truncate">{{ Auth::guard('admin')->user()->name ?? 'Administrator' }}</p>
@@ -183,8 +190,8 @@
     </aside>
     @endauth
 
-    <!-- Main Content Panel -->
-    <div class="flex-1 flex flex-col min-w-0">
+    <!-- Main Content Panel (bergeser selebar sidebar fixed di desktop; hanya area ini yang tergulir) -->
+    <div class="flex-1 flex flex-col min-w-0 {{ Auth::guard('admin')->check() ? 'lg:pl-64' : '' }}">
         
         @auth('admin')
         <!-- Topbar -->
